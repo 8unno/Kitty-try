@@ -27,7 +27,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -517,6 +517,180 @@
       --shadow-soft: 0 10px 28px -5px rgba(5, 4, 8, 0.65);
     }
 
+
+    /* Angelic Pearl (Neutral perla, marfil, champán y plata) */
+    body[data-palette="angel-pearl"][data-mode="light"] {
+      --bg-main: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F3F0EA;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --border-soft: #E5DEC9;
+      --text-main: #3A3835;
+      --text-sub: #74706A;
+      --accent-primary: #EAE3D2;
+      --accent-primary-hover: #DFD6C0;
+      --accent-primary-text: #2F2D2A;
+      --accent-secondary: #EFECE6;
+      --accent-secondary-text: #4A4640;
+      --accent-highlight: #8C7A5B;
+      --hero-grad-start: #F2ECE1;
+      --hero-grad-end: #DFD7C8;
+      --hero-text: #33302C;
+      --ear-outer: #F7F4EC;
+      --ear-inner: #D8CEBE;
+      --circle-1: rgba(234, 227, 210, 0.48);
+      --circle-2: rgba(216, 206, 190, 0.34);
+      --circle-3: rgba(243, 240, 234, 0.55);
+      --shadow-soft: 0 10px 28px -5px rgba(140, 122, 91, 0.14);
+      --pearl-grad: linear-gradient(135deg, #FFFFFF 0%, #E6DFD3 25%, #F8F6F2 50%, #D9E2EC 75%, #FFFFFF 100%);
+      --pearl-glow: 0 0 0 1px rgba(255, 255, 255, 0.85), 0 8px 24px -4px rgba(168, 155, 134, 0.22);
+    }
+
+    body[data-palette="angel-pearl"][data-mode="dark"] {
+      --bg-main: #18181B;
+      --bg-surface: #222226;
+      --bg-surface-soft: #2B2B30;
+      --bg-nav: rgba(24, 24, 27, 0.95);
+      --border-soft: #434148;
+      --text-main: #F5F3EF;
+      --text-sub: #B8B4AC;
+      --accent-primary: #7C7365;
+      --accent-primary-hover: #8E8475;
+      --accent-primary-text: #FFFFFF;
+      --accent-secondary: #34333A;
+      --accent-secondary-text: #EAE4D7;
+      --accent-highlight: #D6C7AE;
+      --hero-grad-start: #4A453E;
+      --hero-grad-end: #2E2D33;
+      --hero-text: #F7F5F0;
+      --ear-outer: #E8E2D5;
+      --ear-inner: #B8AF9E;
+      --circle-1: rgba(214, 199, 174, 0.14);
+      --circle-2: rgba(168, 178, 194, 0.14);
+      --circle-3: rgba(232, 226, 213, 0.10);
+      --shadow-soft: 0 10px 30px -5px rgba(8, 8, 10, 0.62);
+      --pearl-grad: linear-gradient(135deg, #6E6A75 0%, #D6C7AE 28%, #8F96A3 52%, #EDE7DC 78%, #5E5B64 100%);
+      --pearl-glow: 0 0 0 1px rgba(235, 228, 216, 0.22), 0 10px 28px -4px rgba(10, 10, 14, 0.65);
+    }
+
+    /* Tipografía Playfair Display cuando está activo el tema/animal Angel */
+    body[data-animal="angel"],
+    body[data-palette="angel-pearl"] {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    body[data-animal="angel"] .animal-slot-item,
+    body[data-animal="angel"] .animal-static-word,
+    body[data-palette="angel-pearl"] h1,
+    body[data-palette="angel-pearl"] h2,
+    body[data-palette="angel-pearl"] h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    
+    /* Alas angelicales sobre la tarjeta de puntos y eliminación total de huellas en modo Ángel */
+    body[data-animal="angel"] #heroEarsRow,
+    body[data-palette="angel-pearl"] #heroEarsRow {
+      top: -1.65rem;
+      left: 0;
+      right: 0;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    body[data-animal="angel"] #heroEarsRow > *,
+    body[data-palette="angel-pearl"] #heroEarsRow > * {
+      display: none !important;
+    }
+
+    body[data-animal="angel"] #heroEarsRow::before,
+    body[data-palette="angel-pearl"] #heroEarsRow::before {
+      content: "";
+      display: block;
+      width: 190px;
+      height: 88px;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 14px rgba(140, 122, 91, 0.28));
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 380'%3E%3Cdefs%3E%3ClinearGradient id='wg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='55%25' stop-color='%23f7f4ec'/%3E%3Cstop offset='100%25' stop-color='%23e5dec9'/%3E%3C/linearGradient%3E%3Cg id='w'%3E%3Cpath d='M 390,295 C 330,345 250,365 180,340 C 210,330 235,315 255,295 C 205,310 155,305 115,275 C 155,270 190,260 220,240 C 165,245 115,230 85,190 C 130,195 175,185 210,170 C 150,165 100,140 75,95 C 145,100 215,120 275,160 C 325,195 365,240 390,295 Z' fill='url(%23wg)' stroke='%23d8cebe' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M 392,290 C 360,220 305,150 220,100 C 175,75 120,60 65,63 C 115,100 170,130 230,155 C 185,150 140,140 105,125 C 150,160 205,185 265,200 C 225,200 185,195 155,185 C 200,215 250,233 305,240 C 340,245 370,265 392,290 Z' fill='%23ffffff' stroke='%23e5dec9' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M 365,275 C 310,240 245,220 180,210 M 350,250 C 290,200 220,170 145,155 M 325,220 C 265,160 195,120 115,100 M 375,300 C 320,320 260,325 205,317' fill='none' stroke='%23cfc4b0' stroke-width='4' stroke-linecap='round' opacity='0.75'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23w'/%3E%3Cuse href='%23w' transform='translate(800,0) scale(-1,1)'/%3E%3C/svg%3E");
+    }
+
+    /* También reemplazar las alas en la pantalla de bienvenida (#welcomeEarsRow) */
+    body[data-animal="angel"] #welcomeEarsRow > *,
+    body[data-palette="angel-pearl"] #welcomeEarsRow > * {
+      display: none !important;
+    }
+
+    body[data-animal="angel"] #welcomeEarsRow::before,
+    body[data-palette="angel-pearl"] #welcomeEarsRow::before {
+      content: "";
+      display: block;
+      width: 156px;
+      height: 74px;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(140, 122, 91, 0.24));
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 380'%3E%3Cdefs%3E%3ClinearGradient id='wg2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='55%25' stop-color='%23f7f4ec'/%3E%3Cstop offset='100%25' stop-color='%23e5dec9'/%3E%3C/linearGradient%3E%3Cg id='w2'%3E%3Cpath d='M 390,295 C 330,345 250,365 180,340 C 210,330 235,315 255,295 C 205,310 155,305 115,275 C 155,270 190,260 220,240 C 165,245 115,230 85,190 C 130,195 175,185 210,170 C 150,165 100,140 75,95 C 145,100 215,120 275,160 C 325,195 365,240 390,295 Z' fill='url(%23wg2)' stroke='%23d8cebe' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M 392,290 C 360,220 305,150 220,100 C 175,75 120,60 65,63 C 115,100 170,130 230,155 C 185,150 140,140 105,125 C 150,160 205,185 265,200 C 225,200 185,195 155,185 C 200,215 250,233 305,240 C 340,245 370,265 392,290 Z' fill='%23ffffff' stroke='%23e5dec9' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M 365,275 C 310,240 245,220 180,210 M 350,250 C 290,200 220,170 145,155 M 325,220 C 265,160 195,120 115,100 M 375,300 C 320,320 260,325 205,317' fill='none' stroke='%23cfc4b0' stroke-width='4' stroke-linecap='round' opacity='0.75'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23w2'/%3E%3Cuse href='%23w2' transform='translate(800,0) scale(-1,1)'/%3E%3C/svg%3E");
+    }
+
+    /* Ocultar cualquier huella decorativa o de avatar por defecto en modo Ángel */
+    body[data-animal="angel"] #roomAsymmetricCircles > svg:last-of-type,
+    body[data-palette="angel-pearl"] #roomAsymmetricCircles > svg:last-of-type,
+    body[data-animal="angel"] .hero-card > svg,
+    body[data-palette="angel-pearl"] .hero-card > svg,
+    body[data-animal="angel"] #headerDefaultPawIcon,
+    body[data-palette="angel-pearl"] #headerDefaultPawIcon,
+    body[data-animal="angel"] #partnerCardDefaultPaw,
+    body[data-palette="angel-pearl"] #partnerCardDefaultPaw {
+      display: none !important;
+    }
+
+    /* Mostrar un destello/estrella (✦) en avatares sin foto cuando el tema es Ángel */
+    body[data-animal="angel"] button[aria-label="Profile & Space"] > span:first-child:has(#headerDefaultPawIcon:not(.hidden))::after,
+    body[data-palette="angel-pearl"] button[aria-label="Profile & Space"] > span:first-child:has(#headerDefaultPawIcon:not(.hidden))::after,
+    body[data-animal="angel"] div:has(> #partnerCardDefaultPaw:not(.hidden))::after,
+    body[data-palette="angel-pearl"] div:has(> #partnerCardDefaultPaw:not(.hidden))::after {
+      content: "✦";
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--accent-highlight);
+    }
+
+    /* Efecto perlado en los bordes de las tarjetas para todos los temas agregados */
+    body[data-palette="bunny-cotton"] .surface-card,
+    body[data-palette="puppy-caramel"] .surface-card,
+    body[data-palette="fawn-moss"] .surface-card,
+    body[data-palette="cub-honey"] .surface-card,
+    body[data-palette="wolf-forest"] .surface-card,
+    body[data-palette="kitty-lilac"] .surface-card,
+    body[data-palette="angel-pearl"] .surface-card {
+      position: relative;
+      border: 1.5px solid transparent;
+      background-image:
+        linear-gradient(var(--bg-surface), var(--bg-surface)),
+        var(--pearl-grad, linear-gradient(135deg, rgba(255,255,255,0.95) 0%, var(--border-soft) 32%, rgba(255,255,255,0.9) 55%, var(--accent-primary) 80%, rgba(255,255,255,0.95) 100%));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: var(--pearl-glow, 0 0 0 1px rgba(255, 255, 255, 0.55) inset, var(--shadow-soft));
+    }
+
+    body[data-mode="dark"][data-palette="bunny-cotton"] .surface-card,
+    body[data-mode="dark"][data-palette="puppy-caramel"] .surface-card,
+    body[data-mode="dark"][data-palette="fawn-moss"] .surface-card,
+    body[data-mode="dark"][data-palette="cub-honey"] .surface-card,
+    body[data-mode="dark"][data-palette="wolf-forest"] .surface-card,
+    body[data-mode="dark"][data-palette="kitty-lilac"] .surface-card {
+      background-image:
+        linear-gradient(var(--bg-surface), var(--bg-surface)),
+        linear-gradient(135deg, rgba(255,255,255,0.28) 0%, var(--border-soft) 32%, rgba(255,255,255,0.22) 55%, var(--accent-primary) 80%, rgba(255,255,255,0.28) 100%);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset, var(--shadow-soft);
+    }
+
     body {
       background-color: var(--bg-main);
       color: var(--text-main);
@@ -762,6 +936,18 @@
     <symbol id="icon-bear" viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="12" cy="13" r="8"/><circle cx="9.5" cy="12" r=".7" fill="currentColor"/><circle cx="14.5" cy="12" r=".7" fill="currentColor"/><path d="M10 16a3 3 0 0 0 4 0"/></symbol>
     <symbol id="icon-wolf" viewBox="0 0 24 24"><path d="M4 4 10 7h4l6-3-2 9a6 6 0 0 1-12 0z"/><path d="m9 17 3 4 3-4"/><circle cx="9" cy="11" r=".7" fill="currentColor"/><circle cx="15" cy="11" r=".7" fill="currentColor"/></symbol>
     <symbol id="icon-cat" viewBox="0 0 24 24"><path d="M5 10 4 4l5 3h6l5-3-1 6a7 7 0 0 1-14 0z"/><circle cx="9.5" cy="12" r=".8" fill="currentColor"/><circle cx="14.5" cy="12" r=".8" fill="currentColor"/><path d="m11 14.5 1 1 1-1"/><path d="M2 12h3M2 14.5h3M19 12h3M19 14.5h3"/></symbol>
+    <symbol id="icon-angel" viewBox="0 0 800 600">
+      <g>
+        <path d="M 390,310 C 330,360 250,380 180,355 C 210,345 235,330 255,310 C 205,325 155,320 115,290 C 155,285 190,275 220,255 C 165,260 115,245 85,205 C 130,210 175,200 210,185 C 150,180 100,155 75,110 C 145,115 215,135 275,175 C 325,210 365,255 390,310 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M 392,305 C 360,235 305,165 220,115 C 175,90 120,75 65,78 C 115,115 170,145 230,170 C 185,165 140,155 105,140 C 150,175 205,200 265,215 C 225,215 185,210 155,200 C 200,230 250,248 305,255 C 340,260 370,280 392,305 Z" fill="currentColor" fill-opacity="0.48" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M 365,290 C 310,255 245,235 180,225 M 350,265 C 290,215 220,185 145,170 M 325,235 C 265,175 195,135 115,115 M 375,315 C 320,335 260,340 205,332" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" opacity="0.72"/>
+      </g>
+      <g transform="translate(800, 0) scale(-1, 1)">
+        <path d="M 390,310 C 330,360 250,380 180,355 C 210,345 235,330 255,310 C 205,325 155,320 115,290 C 155,285 190,275 220,255 C 165,260 115,245 85,205 C 130,210 175,200 210,185 C 150,180 100,155 75,110 C 145,115 215,135 275,175 C 325,210 365,255 390,310 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M 392,305 C 360,235 305,165 220,115 C 175,90 120,75 65,78 C 115,115 170,145 230,170 C 185,165 140,155 105,140 C 150,175 205,200 265,215 C 225,215 185,210 155,200 C 200,230 250,248 305,255 C 340,260 370,280 392,305 Z" fill="currentColor" fill-opacity="0.48" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M 365,290 C 310,255 245,235 180,225 M 350,265 C 290,215 220,185 145,170 M 325,235 C 265,175 195,135 115,115 M 375,315 C 320,335 260,340 205,332" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" opacity="0.72"/>
+      </g>
+    </symbol>
   </svg>
   <!-- Capa global de círculos asimétricos y adornos flotantes dentro de la habitación -->
   <div id="roomAsymmetricCircles" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
@@ -1574,6 +1760,8 @@
                 <button type="button" onclick="saveLocalTimeProfile()" data-i18n="saveTimeZoneBtn"
                   class="w-full py-2.5 rounded-2xl themed-secondary-btn font-bold text-xs active:scale-95 transition cursor-pointer">Save time zone</button>
               </div>
+
+              <div id="settingsLeftOwnerSlot" class="space-y-5 hidden"></div>
             </div>
 
             <div class="space-y-5">
@@ -1662,30 +1850,32 @@
                 </div>
               </div>
 
-              <div class="surface-card rounded-[24px] p-4 space-y-2.5">
-                <div class="flex items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div data-i18n="discreetAppTitle" class="font-bold text-sm">Discreet App Icon &amp; Name 🌙</div>
-                    <div data-i18n="discreetAppSubtitle" class="text-xs opacity-70 leading-snug mt-0.5">Install on home screen as "Moon Phase" with a moon icon</div>
+              <div id="settingsRightOwnerSlot" class="space-y-5">
+                <div id="discreetMoonCard" class="surface-card rounded-[24px] p-4 space-y-2.5">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div data-i18n="discreetAppTitle" class="font-bold text-sm">Discreet App Icon &amp; Name 🌙</div>
+                      <div data-i18n="discreetAppSubtitle" class="text-xs opacity-70 leading-snug mt-0.5">Install on home screen as "Moon Phase" with a moon icon</div>
+                    </div>
+                    <button type="button" id="discreetMoonToggleBtn" onclick="toggleDiscreetMoonMode()" role="switch" aria-checked="false"
+                      aria-label="Toggle discreet Moon Phase icon and name"
+                      class="w-12 h-7 rounded-full themed-toggle-off p-1 transition-colors flex items-center shrink-0 cursor-pointer">
+                      <span id="discreetMoonToggleKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform"></span>
+                    </button>
                   </div>
-                  <button type="button" id="discreetMoonToggleBtn" onclick="toggleDiscreetMoonMode()" role="switch" aria-checked="false"
-                    aria-label="Toggle discreet Moon Phase icon and name"
-                    class="w-12 h-7 rounded-full themed-toggle-off p-1 transition-colors flex items-center shrink-0 cursor-pointer">
-                    <span id="discreetMoonToggleKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform"></span>
-                  </button>
+                  <p id="discreetMoonHintText" data-i18n="discreetAppHint" class="text-[11px] opacity-65 leading-snug">
+                    Turn this on before tapping "Add to Home Screen" (or remove &amp; reinstall the shortcut to apply changes).
+                  </p>
                 </div>
-                <p id="discreetMoonHintText" data-i18n="discreetAppHint" class="text-[11px] opacity-65 leading-snug">
-                  Turn this on before tapping "Add to Home Screen" (or remove &amp; reinstall the shortcut to apply changes).
-                </p>
-              </div>
 
-              <div id="ownerResetCard" class="hidden surface-card rounded-[24px] p-4 flex items-center justify-between">
-                <div>
-                  <div data-i18n="resetSpaceTitle" class="font-bold text-sm">Reset Space Data</div>
-                  <div data-i18n="resetSpaceDesc" class="text-xs opacity-70">Reset points to 0 &amp; restore defaults</div>
+                <div id="ownerResetCard" class="hidden surface-card rounded-[24px] p-4 flex items-center justify-between">
+                  <div>
+                    <div data-i18n="resetSpaceTitle" class="font-bold text-sm">Reset Space Data</div>
+                    <div data-i18n="resetSpaceDesc" class="text-xs opacity-70">Reset points to 0 &amp; restore defaults</div>
+                  </div>
+                  <button type="button" onclick="openConfirmResetModal()" data-i18n="resetBtn"
+                    class="themed-highlight-border px-4 py-2 rounded-full border themed-highlight-text font-bold text-xs active:scale-95 transition cursor-pointer">Reset</button>
                 </div>
-                <button type="button" onclick="openConfirmResetModal()" data-i18n="resetBtn"
-                  class="themed-highlight-border px-4 py-2 rounded-full border themed-highlight-text font-bold text-xs active:scale-95 transition cursor-pointer">Reset</button>
               </div>
             </div>
           </div>
@@ -2065,5 +2255,39 @@
   <script type="module" src="./app.js"></script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "94408c3e2a324d2a94d0492c3503ccf8"}'></script><!-- End Cloudflare Web Analytics -->
+  <script>
+    (function() {
+      function cleanAngelModePaws() {
+        const body = document.body;
+        if (!body) return;
+        const isAngel = body.getAttribute('data-animal') === 'angel' || body.getAttribute('data-palette') === 'angel-pearl';
+        if (!isAngel) return;
+
+        document.querySelectorAll('svg').forEach(function(svg) {
+          if (svg.closest('defs') || svg.classList.contains('hidden')) return;
+          const hasPawUse = svg.querySelector('use[href="#icon-paw"]');
+          const hasPawEllipse = svg.querySelector('ellipse[cx="12"][cy="15.5"]');
+          if (hasPawUse || hasPawEllipse) {
+            if (svg.id === 'headerDefaultPawIcon' || svg.id === 'partnerCardDefaultPaw') {
+              svg.style.display = 'none';
+            } else {
+              svg.remove();
+            }
+          }
+        });
+      }
+
+      const observer = new MutationObserver(cleanAngelModePaws);
+      window.addEventListener('DOMContentLoaded', function() {
+        cleanAngelModePaws();
+        observer.observe(document.body, {
+          attributes: true,
+          attributeFilter: ['data-animal', 'data-palette'],
+          childList: true,
+          subtree: true
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
