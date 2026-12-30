@@ -137,10 +137,34 @@ const ANIMAL_THEMES = {
         <path d="M48 72C48 46 42 22 32 10C30 7 26 8 24 12C17 28 12 50 12 72Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
         <path d="M40 65C40 46 36 29 29 20C24 31 20 48 20 65Z" style="fill: var(--ear-inner)"/>
       </svg>`
-      },
+  },
+  angel: {
+    key: 'angel',
+    brandPrefix: 'Angel',
+    brandName: 'AngelPoints',
+    kaomoji: '₊˚⊹♡',
+    treatEmoji: '🕊️',
+    codeExample: 'ANGEL-1234',
+    palette: 'angel-pearl',
+    en: { defaultName: 'Angel', roleLabel: 'Angel', title: 'AngelPoints ₊˚⊹♡ Serene Rewards Tracker' },
+    es: { defaultName: 'Ángel', roleLabel: 'Ángel', title: 'AngelPoints ₊˚⊹♡ Seguimiento de premios' },
+    earsSvg: `
+      <svg class="w-16 h-14 md:w-20 md:h-16 -rotate-3 animate-wiggle" viewBox="0 0 88 72" fill="none">
+        <path d="M78 58C60 58 46 53 36 46C31 43 32 37 38 37L46 38C32 35 22 28 17 20C14 15 19 10 25 13C35 18 45 25 53 30C38 22 26 12 22 5C20 1 26 -1 31 3C45 14 62 32 78 58Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M27 7C39 17 53 31 70 50" stroke="var(--ear-inner)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M23 17C36 25 50 36 68 52" stroke="var(--ear-inner)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M38 41C48 46 58 51 71 55" stroke="var(--ear-inner)" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <svg class="w-16 h-14 md:w-20 md:h-16 rotate-3 animate-wiggle" viewBox="0 0 88 72" fill="none">
+        <path d="M10 58C28 58 42 53 52 46C57 43 56 37 50 37L42 38C56 35 66 28 71 20C74 15 69 10 63 13C53 18 43 25 35 30C50 22 62 12 66 5C68 1 62 -1 57 3C43 14 26 32 10 58Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M61 7C49 17 35 31 18 50" stroke="var(--ear-inner)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M65 17C52 25 38 36 20 52" stroke="var(--ear-inner)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M50 41C40 46 30 51 17 55" stroke="var(--ear-inner)" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`
+  },
 };
 
-const ANIMAL_ORDER = ['bunny', 'puppy', 'fawn', 'cub', 'wolf', 'kitty'];
+const ANIMAL_ORDER = ['bunny', 'puppy', 'fawn', 'cub', 'wolf', 'kitty', 'angel'];
 const BASE_PALETTES = ['blush', 'neutral', 'softboy'];
 const ANIMAL_SIGNATURE_PALETTES = Object.fromEntries(
   Object.values(ANIMAL_THEMES).map(a => [a.key, a.palette])
@@ -301,6 +325,7 @@ const I18N = {
       'cub-honey': ['Cub Honey (Day)', 'Cub Honey (Night)'],
       'wolf-forest': ['Wolf Forest (Day)', 'Wolf Forest (Night)'],
       'kitty-lilac': ['Kitty Lilac (Day)', 'Kitty Lilac (Night)'],
+      'angel-pearl': ['Angelic Pearl (Day)', 'Angelic Pearl (Night)'],
     }    
   },
   es: {
@@ -455,6 +480,7 @@ const I18N = {
       'cub-honey': ['Osito Miel (Día)', 'Osito Miel (Noche)'],
       'wolf-forest': ['Lobo Bosque (Día)', 'Lobo Bosque (Noche)'],
       'kitty-lilac': ['Gatito Lila (Día)', 'Gatito Lila (Noche)'],
+      'angel-pearl': ['Perla Angelical (Día)', 'Perla Angelical (Noche)'],
     }
   }
 };
@@ -827,6 +853,7 @@ function animalIconSvg(animalKey, classNames = 'w-5 h-5') {
     cub: 'bear',
     wolf: 'wolf',
     kitty: 'cat',
+    angel: 'angel',
   };
   return iconSvg(iconByAnimal[normalizeAnimalKey(animalKey)], classNames);
 }
@@ -1136,6 +1163,7 @@ function toggleDiscreetMoonMode() {
 }
 
 function applyAnimalBranding() {
+  document.body.setAttribute('data-animal', normalizeAnimalKey(currentAnimal));
   const cfg = getAnimalConfig(currentAnimal);
   const loc = getAnimalLocale(currentAnimal);
   const roleLabel = loc.roleLabel;
@@ -1156,7 +1184,8 @@ function applyAnimalBranding() {
     heroEarsRow.innerHTML = cfg.earsSvg
       .replace(/w-11 h-14 md:w-14 md:h-16/g, 'w-14 h-16 origin-bottom')
       .replace(/w-12 h-14 md:w-14 md:h-16/g, 'w-14 h-16 origin-bottom')
-      .replace(/w-12 h-12 md:w-14 md:h-14/g, 'w-14 h-14 origin-bottom');
+      .replace(/w-12 h-12 md:w-14 md:h-14/g, 'w-14 h-14 origin-bottom')
+      .replace(/w-16 h-14 md:w-20 md:h-16/g, 'w-20 h-16 origin-bottom');
   }
 
   const bgTreatEl = document.getElementById('bgFloatingTreatIcon');
@@ -2149,6 +2178,7 @@ function setLanguage(language) {
   if (settings) settings.value = currentLanguage;
   document.documentElement.lang = currentLanguage;
   translateStaticDom();
+  updateNotifPermissionLabel();
   applyAnimalBranding();
   applyEffectiveTheme();
   refreshWelcomeSyncStatusLabel();
@@ -4380,7 +4410,22 @@ function renderAll() {
   document.getElementById('clearLedgerWrapper').classList.toggle('hidden', !isOwnerMode);
   document.getElementById('clearHistoryBtn').classList.toggle('hidden', !isOwnerMode);
   document.getElementById('ownerRoomEditCard').classList.toggle('hidden', !isOwnerMode);
-  document.getElementById('ownerResetCard').classList.toggle('hidden', !isOwnerMode);
+  const resetCard = document.getElementById('ownerResetCard');
+  const discreetCard = document.getElementById('discreetMoonCard');
+  const leftOwnerSlot = document.getElementById('settingsLeftOwnerSlot');
+  const rightOwnerSlot = document.getElementById('settingsRightOwnerSlot');
+  if (resetCard) resetCard.classList.toggle('hidden', !isOwnerMode);
+  if (discreetCard && resetCard && leftOwnerSlot && rightOwnerSlot) {
+    if (isOwnerMode) {
+      leftOwnerSlot.classList.remove('hidden');
+      if (discreetCard.parentElement !== leftOwnerSlot) leftOwnerSlot.appendChild(discreetCard);
+      if (resetCard.parentElement !== leftOwnerSlot) leftOwnerSlot.appendChild(resetCard);
+    } else {
+      leftOwnerSlot.classList.add('hidden');
+      if (discreetCard.parentElement !== rightOwnerSlot) rightOwnerSlot.appendChild(discreetCard);
+      if (resetCard.parentElement !== rightOwnerSlot) rightOwnerSlot.appendChild(resetCard);
+    }
+  }
 
   const settingsRoleLabel = isOwnerMode
     ? t(`Owner Mode Active (${getDisplayPartnerName()})`, `Modo Dueño activo (${getDisplayPartnerName()})`)
