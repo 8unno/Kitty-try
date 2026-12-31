@@ -1058,7 +1058,7 @@
             <p id="welcomeJoinDesc" class="text-xs opacity-75 mt-1">Enter the Room Code shared by your partner.</p>
           </div>
           <div>
-            <label for="welcomeJoinCodeInput" class="block text-xs font-bold mb-1 opacity-80">Room Code</label>
+            <label for="welcomeJoinCodeInput" data-i18n="roomCodeLabel" class="block text-xs font-bold mb-1 opacity-80">Room Code</label>
             <input id="welcomeJoinCodeInput" name="roomCode" type="text" autocomplete="on" autocapitalize="characters" spellcheck="false"
               placeholder="BUNNY-1234"
               class="w-full px-4 py-2.5 rounded-2xl themed-input font-bold text-sm tracking-wider focus:outline-none">
@@ -1717,10 +1717,6 @@
                   </div>
                   <div data-i18n="yourLocalTimeDesc" class="text-xs opacity-70">Optional: let your partner see your current local time.</div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <input id="profileCountryInput" type="text" data-i18n-placeholder="countryPlaceholder" placeholder="Country (optional)" class="w-full px-3.5 py-2 rounded-2xl themed-input text-xs font-semibold focus:outline-none">
-                  <input id="profileCityInput" type="text" data-i18n-placeholder="cityPlaceholder" placeholder="City (optional)" class="w-full px-3.5 py-2 rounded-2xl themed-input text-xs font-semibold focus:outline-none">
-                </div>
                 <select id="profileTimezoneInput" class="w-full px-3.5 py-2.5 rounded-2xl themed-input text-xs font-semibold focus:outline-none">
                   <option value="" data-i18n="chooseTimeZone">Choose time zone</option>
                   <option value="America/Argentina/Buenos_Aires">Argentina / Buenos Aires (GMT-3)</option>
@@ -1749,7 +1745,7 @@
                     <div data-i18n="sharedSpaceCode" class="text-xs font-bold opacity-70">Shared Space Code</div>
                     <div id="settingsRoomCodeDisplay" class="text-lg font-bold tracking-wider">BUNNY-0000</div>
                   </div>
-                  <span id="settingsSyncStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full themed-secondary-btn">Synced</span>
+                  <span id="settingsSyncStatusBadge" class="inline-flex items-center whitespace-nowrap shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full themed-secondary-btn">Synced</span>
                 </div>
                 <p data-i18n="shareInviteDesc" class="text-xs opacity-75">Share your invite link or Room Code so your partner connects to this exact space.</p>
                 <div class="grid grid-cols-2 gap-2 pt-1">
