@@ -518,8 +518,7 @@ const I18N = {
       'kitty-lilac': ['Gatito Lila (Día)', 'Gatito Lila (Noche)'],
       'angel-pearl': ['Perla Angelical (Día)', 'Perla Angelical (Noche)'],
     }
-  }
-};
+  },
 
   pt: {
     language: 'Idioma',
@@ -1156,7 +1155,8 @@ const I18N = {
       'kitty-lilac': ['키티 라일락 (주간)', '키티 라일락 (야간)'],
       'angel-pearl': ['엔젤 펄 (주간)', '엔젤 펄 (야간)'],
     }
-  },
+  }
+};
 
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'bunnypoints-shared';
 let firebaseConfig = null;
