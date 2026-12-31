@@ -1244,6 +1244,7 @@ const FONT_SIZE_SCALES = {
   medium: '100%',
   large: '116%'
 };
+
 let currentFontSize = normalizeFontSize(localStorage.getItem('bunnyPoints_fontSize') || 'medium');
 
 function normalizeFontSize(raw) {
@@ -1254,6 +1255,7 @@ function normalizeFontSize(raw) {
 function applyFontSize(size = currentFontSize) {
   currentFontSize = normalizeFontSize(size);
   try { localStorage.setItem('bunnyPoints_fontSize', currentFontSize); } catch (e) {}
+
   document.documentElement.style.fontSize = FONT_SIZE_SCALES[currentFontSize];
   document.body.setAttribute('data-font-size', currentFontSize);
 
@@ -1266,6 +1268,7 @@ function applyFontSize(size = currentFontSize) {
     const active = key === currentFontSize;
     btn.classList.toggle('themed-accent-btn', active);
     btn.classList.toggle('surface-soft', !active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 }
 
@@ -1278,7 +1281,6 @@ function setFontSize(size) {
   };
   showToast(`${tx('fontSize')}: ${labelMap[currentFontSize]}`);
 }
-
 
 let seenNotificationIds = new Set();
 let isInitialSnapshotLoaded = false;
