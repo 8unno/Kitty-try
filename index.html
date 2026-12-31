@@ -10,6 +10,7 @@
   <link id="pwaAppleTouchIcon" rel="apple-touch-icon" href="./icon-192.png">
   <meta id="pwaAppleWebAppTitle" name="apple-mobile-web-app-title" content="BunnyPoints">
   <script>
+    // Si esta prendido el modo discreto (Fase Lunar), cambiamos icono y titulo antes de que cargue todo
     (function() {
       try {
         if (localStorage.getItem('bunnyPoints_discreetMoon') === 'true') {
@@ -61,6 +62,7 @@
     }
   </script>
   <style>
+    /* Colores base (blush / rosa pastel en modo dia) */
     :root {
       --bg-main: #FFF9FB;
       --bg-surface: #FFFFFF;
@@ -415,7 +417,7 @@
       --shadow-soft: 0 10px 28px -5px rgba(15, 12, 7, 0.45);
     }
 
-    /* Wolf Forest (Marrón madera / corteza de árbol cálida + verde bosque profundo) */
+    /* Wolf Forest */
     body[data-palette="wolf-forest"][data-mode="light"] {
       --bg-main: #DFCBB5;
       --bg-surface: #EDE0D0;
@@ -466,7 +468,7 @@
       --shadow-soft: 0 10px 28px -5px rgba(8, 10, 9, 0.55);
     }
 
-    /* Kitty Lilac (Lila, violeta, púrpura, gris, negro y blanco) */
+    /* Kitty Lilac */
     body[data-palette="kitty-lilac"][data-mode="light"] {
       --bg-main: #F7F4FA;
       --bg-surface: #FFFFFF;
@@ -517,8 +519,7 @@
       --shadow-soft: 0 10px 28px -5px rgba(5, 4, 8, 0.65);
     }
 
-
-    /* Angelic Pearl (Neutral perla, marfil, champán y plata) */
+    /* Angelic Pearl */
     body[data-palette="angel-pearl"][data-mode="light"] {
       --bg-main: #FAF9F6;
       --bg-surface: #FFFFFF;
@@ -573,7 +574,7 @@
       --pearl-glow: 0 0 0 1px rgba(235, 228, 216, 0.22), 0 10px 28px -4px rgba(10, 10, 14, 0.65);
     }
 
-    /* Tipografía Playfair Display cuando está activo el tema/animal Angel */
+    /* Fuente Playfair Display cuando esta activo el modo Angel */
     body[data-animal="angel"],
     body[data-palette="angel-pearl"] {
       font-family: 'Playfair Display', Georgia, serif;
@@ -588,8 +589,7 @@
       letter-spacing: -0.01em;
     }
 
-    
-    /* Alas angelicales sobre la tarjeta de puntos y eliminación total de huellas en modo Ángel */
+    /* Alas de angel arriba de la tarjeta de puntos */
     body[data-animal="angel"] #heroEarsRow,
     body[data-palette="angel-pearl"] #heroEarsRow {
       top: -1.65rem;
@@ -618,7 +618,7 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 380'%3E%3Cdefs%3E%3ClinearGradient id='wg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='55%25' stop-color='%23f7f4ec'/%3E%3Cstop offset='100%25' stop-color='%23e5dec9'/%3E%3C/linearGradient%3E%3Cg id='w'%3E%3Cpath d='M 390,295 C 330,345 250,365 180,340 C 210,330 235,315 255,295 C 205,310 155,305 115,275 C 155,270 190,260 220,240 C 165,245 115,230 85,190 C 130,195 175,185 210,170 C 150,165 100,140 75,95 C 145,100 215,120 275,160 C 325,195 365,240 390,295 Z' fill='url(%23wg)' stroke='%23d8cebe' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M 392,290 C 360,220 305,150 220,100 C 175,75 120,60 65,63 C 115,100 170,130 230,155 C 185,150 140,140 105,125 C 150,160 205,185 265,200 C 225,200 185,195 155,185 C 200,215 250,233 305,240 C 340,245 370,265 392,290 Z' fill='%23ffffff' stroke='%23e5dec9' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M 365,275 C 310,240 245,220 180,210 M 350,250 C 290,200 220,170 145,155 M 325,220 C 265,160 195,120 115,100 M 375,300 C 320,320 260,325 205,317' fill='none' stroke='%23cfc4b0' stroke-width='4' stroke-linecap='round' opacity='0.75'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23w'/%3E%3Cuse href='%23w' transform='translate(800,0) scale(-1,1)'/%3E%3C/svg%3E");
     }
 
-    /* También reemplazar las alas en la pantalla de bienvenida (#welcomeEarsRow) */
+    /* Alas tambien en la pantalla de bienvenida */
     body[data-animal="angel"] #welcomeEarsRow > *,
     body[data-palette="angel-pearl"] #welcomeEarsRow > * {
       display: none !important;
@@ -638,7 +638,7 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 380'%3E%3Cdefs%3E%3ClinearGradient id='wg2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='55%25' stop-color='%23f7f4ec'/%3E%3Cstop offset='100%25' stop-color='%23e5dec9'/%3E%3C/linearGradient%3E%3Cg id='w2'%3E%3Cpath d='M 390,295 C 330,345 250,365 180,340 C 210,330 235,315 255,295 C 205,310 155,305 115,275 C 155,270 190,260 220,240 C 165,245 115,230 85,190 C 130,195 175,185 210,170 C 150,165 100,140 75,95 C 145,100 215,120 275,160 C 325,195 365,240 390,295 Z' fill='url(%23wg2)' stroke='%23d8cebe' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M 392,290 C 360,220 305,150 220,100 C 175,75 120,60 65,63 C 115,100 170,130 230,155 C 185,150 140,140 105,125 C 150,160 205,185 265,200 C 225,200 185,195 155,185 C 200,215 250,233 305,240 C 340,245 370,265 392,290 Z' fill='%23ffffff' stroke='%23e5dec9' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M 365,275 C 310,240 245,220 180,210 M 350,250 C 290,200 220,170 145,155 M 325,220 C 265,160 195,120 115,100 M 375,300 C 320,320 260,325 205,317' fill='none' stroke='%23cfc4b0' stroke-width='4' stroke-linecap='round' opacity='0.75'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23w2'/%3E%3Cuse href='%23w2' transform='translate(800,0) scale(-1,1)'/%3E%3C/svg%3E");
     }
 
-    /* Ocultar cualquier huella decorativa o de avatar por defecto en modo Ángel */
+    /* En modo Angel escondemos las huellas */
     body[data-animal="angel"] #roomAsymmetricCircles > svg:last-of-type,
     body[data-palette="angel-pearl"] #roomAsymmetricCircles > svg:last-of-type,
     body[data-animal="angel"] .hero-card > svg,
@@ -650,7 +650,7 @@
       display: none !important;
     }
 
-    /* Mostrar un destello/estrella (✦) en avatares sin foto cuando el tema es Ángel */
+    /* Y si no hay foto de perfil ponemos una estrellita en su lugar */
     body[data-animal="angel"] button[aria-label="Profile & Space"] > span:first-child:has(#headerDefaultPawIcon:not(.hidden))::after,
     body[data-palette="angel-pearl"] button[aria-label="Profile & Space"] > span:first-child:has(#headerDefaultPawIcon:not(.hidden))::after,
     body[data-animal="angel"] div:has(> #partnerCardDefaultPaw:not(.hidden))::after,
@@ -661,7 +661,7 @@
       color: var(--accent-highlight);
     }
 
-    /* Efecto perlado en los bordes de las tarjetas para todos los temas agregados */
+    /* Borde perlado suave para las tarjetas de los temas nuevos */
     body[data-palette="bunny-cotton"] .surface-card,
     body[data-palette="puppy-caramel"] .surface-card,
     body[data-palette="fawn-moss"] .surface-card,
@@ -750,29 +750,12 @@
       color: var(--accent-highlight);
     }
 
-    .circle-1-bg {
-      background: var(--circle-1);
-    }
-
-    .circle-2-bg {
-      background: var(--circle-2);
-    }
-
-    .circle-3-bg {
-      background: var(--circle-3);
-    }
-
-    .welcome-overlay-bg {
-      background-color: var(--bg-main);
-    }
-
-    .themed-border {
-      border-color: var(--border-soft);
-    }
-
-    .themed-highlight-border {
-      border-color: var(--accent-highlight);
-    }
+    .circle-1-bg { background: var(--circle-1); }
+    .circle-2-bg { background: var(--circle-2); }
+    .circle-3-bg { background: var(--circle-3); }
+    .welcome-overlay-bg { background-color: var(--bg-main); }
+    .themed-border { border-color: var(--border-soft); }
+    .themed-highlight-border { border-color: var(--accent-highlight); }
 
     .pin-mask {
       -webkit-text-security: disc;
@@ -828,7 +811,6 @@
       font-weight: 700;
     }
 
-    /* Círculos asimétricos decorativos por animal */
     .asym-circle {
       position: absolute;
       border-radius: 58% 42% 63% 37% / 44% 56% 44% 56%;
@@ -840,7 +822,7 @@
       border-radius: 41% 59% 38% 62% / 57% 41% 59% 43%;
     }
 
-    /* Ruleta del selector de animal: alineación estable sin empujar "Points" ni el kaomoji */
+    /* Ruleta del nombre del animal para que no salte "Points" al girar */
     .animal-brand-row {
       display: inline-flex;
       align-items: center;
@@ -902,6 +884,7 @@
   </style>
 </head>
 <body data-palette="bunny-cotton" data-mode="light" class="min-h-screen pb-28 md:pb-12 relative">
+  <!-- Iconos SVG reutilizables -->
   <svg aria-hidden="true" class="hidden">
     <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
     <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></symbol>
@@ -949,7 +932,8 @@
       </g>
     </symbol>
   </svg>
-  <!-- Capa global de círculos asimétricos y adornos flotantes dentro de la habitación -->
+
+  <!-- Circulos y adornos de fondo adentro de la sala -->
   <div id="roomAsymmetricCircles" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
     <div class="asym-circle circle-1-bg w-64 h-60 md:w-96 md:h-88 -top-16 -left-16"></div>
     <div class="asym-circle asym-circle-alt circle-2-bg w-72 h-68 md:w-[26rem] md:h-[24rem] top-1/3 -right-24"></div>
@@ -970,7 +954,7 @@
     </svg>
   </div>
 
-  <!-- Pantalla inicial (Welcome Page) con círculos asimétricos propios -->
+  <!-- Pantalla de bienvenida -->
   <div id="welcomeOverlay" class="welcome-overlay-bg fixed inset-0 z-40 overflow-y-auto px-5 py-8 md:py-12 flex items-center justify-center">
     <div id="welcomeAsymmetricCircles" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
       <div class="asym-circle circle-1-bg w-72 h-68 md:w-[28rem] md:h-[26rem] -top-20 -right-20"></div>
@@ -996,7 +980,7 @@
 
         <div id="welcomeEarsRow" class="flex justify-center gap-3 -mb-2 pt-2"></div>
 
-        <!-- Selector deslizable con rodillo estable y menú flotante absoluto -->
+        <!-- Ruleta deslizable para cambiar el animalito -->
         <div class="relative inline-flex flex-col items-center select-none">
           <div
             id="animalWheelContainer"
@@ -1081,14 +1065,14 @@
           </button>
         </form>
       </div>
-      </div>
     </div>
+  </div>
 
-    <!-- Contenedor principal de la app -->
+  <!-- Contenedor principal de la app -->
   <div id="mainAppContainer" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 md:pt-8 relative z-10 hidden">
     <div class="flex flex-col gap-4 lg:gap-6">
 
-      <!-- Navegación horizontal para tablet y escritorio -->
+      <!-- Barra de arriba (en desktop muestra las tabs y en celu solo botones rapidos) -->
       <aside id="topNavigationBar" aria-label="Primary navigation" class="flex items-center gap-1 md:gap-2 sticky top-2 z-20 side-rail rounded-[24px] p-2 !pr-4 md:p-3 md:!pr-7">
         <div class="-ml-1 flex items-center gap-2 px-1 pt-1 md:gap-3 md:px-2">
           <div id="sideBrandEmoji" class="w-10 h-10 rounded-2xl themed-accent-btn flex items-center justify-center shadow-xs shrink-0">
@@ -1213,7 +1197,6 @@
           </section>
         </aside>
 
-      <!-- Columna de contenido principal -->
       <main class="min-w-0">
 
         <header class="flex items-center justify-between gap-2 mb-4 md:mb-6">
@@ -1223,7 +1206,6 @@
               <svg class="w-5 h-5 text-[#FFB870] group-hover:rotate-12 transition-transform shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.2 9.2L22 12L14.2 14.8L12 23L9.8 14.8L2 12L9.8 9.2L12 1Z"/></svg>
             </h1>
           </div>
-
         </header>
 
         <div class="md:hidden flex items-center justify-between gap-2 mb-3">
@@ -1253,7 +1235,7 @@
           <span id="liveAlertUnreadPill" class="px-2.5 py-0.5 rounded-full themed-accent-btn text-[10px] font-bold shrink-0">New</span>
         </div>
 
-        <!-- TAB 1: HOME -->
+        <!-- Inicio -->
         <section id="view-home" class="space-y-6 animate-pop">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-7 space-y-6">
@@ -1287,7 +1269,7 @@
                       Complete tasks &amp; redeem treats ₊˚⊹ᰔ
                     </div>
                   </div>
-                  <!-- Contador de racha y próximo milestone -->
+                  <!-- Racha diaria y proximo premio -->
                   <div id="heroStreakContainer" class="mt-4 pt-3 border-t border-white/25 flex items-center justify-between gap-2 flex-wrap">
                     <div class="flex items-center gap-2">
                       <span class="px-3 py-1 rounded-full bg-white/85 text-[#394A44] text-xs font-bold flex items-center gap-1.5 shadow-2xs">
@@ -1386,7 +1368,7 @@
           </div>
         </section>
 
-        <!-- TAB 2: TASKS -->
+        <!-- Tareas -->
         <section id="view-tasks" class="hidden space-y-4 animate-pop">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -1404,7 +1386,7 @@
             </span>
             <span data-i18n="underRevision" class="text-[11px] font-bold themed-highlight-text">Under Revision</span>
           </div>
-          <!-- Tarjeta de racha y milestones -->
+          <!-- Tarjeta de racha y logros -->
           <div id="tasksStreakCard" class="surface-card rounded-[24px] p-4 space-y-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-2.5">
@@ -1425,7 +1407,7 @@
           <div id="fullTasksList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
 
-        <!-- TAB 3: CHAT -->
+        <!-- Chat -->
         <section id="view-chat" class="hidden space-y-4 animate-pop">
           <div class="chat-panel-size surface-card rounded-[28px] overflow-hidden flex flex-col">
             <div class="themed-border px-4 py-3.5 border-b flex items-center justify-between gap-2">
@@ -1459,8 +1441,7 @@
           </div>
         </section>
 
-
-        <!-- TAB: RULES & LIMITS -->
+        <!-- Reglas y limites -->
         <section id="view-rules" class="hidden space-y-4 animate-pop">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -1469,7 +1450,6 @@
             </div>
           </div>
 
-          <!-- Formulario para agregar regla o límite (Solo Owner) -->
           <div id="rulesOwnerFormCard" class="hidden surface-card rounded-[24px] p-4 space-y-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <span data-i18n="addRuleOrLimitTitle" class="text-xs font-bold">Add Rule, Limit or Note</span>
@@ -1494,7 +1474,6 @@
               class="w-full px-3.5 py-2 rounded-2xl themed-input text-xs font-semibold focus:outline-none">
           </div>
 
-          <!-- Filtro rápido de categoría -->
           <div class="flex items-center gap-1.5 flex-wrap">
             <button type="button" id="ruleFilterAllBtn" onclick="setRuleFilter('all')" data-i18n="filterAll"
               class="px-3.5 py-1.5 rounded-full themed-accent-btn font-bold text-xs transition cursor-pointer">All</button>
@@ -1509,7 +1488,7 @@
           <div id="rulesListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
 
-        <!-- TAB 4: LEDGER -->
+        <!-- Historial de puntos -->
         <section id="view-ledger" class="hidden space-y-4 animate-pop">
           <div class="flex items-center justify-between">
             <div>
@@ -1526,7 +1505,7 @@
           </div>
         </section>
 
-        <!-- TAB 5: SHOP -->
+        <!-- Tienda -->
         <section id="view-shop" class="hidden space-y-4 animate-pop">
           <div class="flex items-center justify-between">
             <div>
@@ -1537,7 +1516,6 @@
               class="hidden themed-secondary-btn font-bold text-xs px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition cursor-pointer">+ Add Reward</button>
           </div>
 
-                    <!-- Sub-pestañas tipo navegador dentro de view-shop -->
           <div id="shopSubTabs" class="flex items-end gap-1.5 border-b border-current/15 pt-2 px-1">
             <button
               type="button"
@@ -1560,84 +1538,80 @@
             </button>
           </div>
 
-          <!-- Panel 1: Premios (lo que ya tenés) -->
           <div id="shopPanelRewards" class="space-y-4 pt-3">
-            <!-- Tu contenido actual de premios va acá -->
+            <!-- los premios se renderizan abajo en fullShopList -->
           </div>
 
-          <!-- Panel 2: Castigos (solo owner) -->
           <div id="shopPanelPunishments" class="hidden space-y-4 pt-3">
-            <!-- Formulario para agregar un castigo nuevo -->
-  <div class="surface-card rounded-[24px] p-4 space-y-3">
-    <div class="flex items-center justify-between">
-      <h3 class="font-bold text-sm" id="punishmentsCreateTitle">New Punishment</h3>
-      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full surface-soft opacity-75" id="punishmentsCountBadge">0</span>
-    </div>
+            <div class="surface-card rounded-[24px] p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sm" id="punishmentsCreateTitle">New Punishment</h3>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full surface-soft opacity-75" id="punishmentsCountBadge">0</span>
+              </div>
 
-    <div class="flex items-center gap-2">
-      <input
-        type="text"
-        id="punishmentEmojiInput"
-        value="🥀"
-        maxlength="4"
-        class="w-14 surface-soft rounded-xl px-2.5 py-2 text-center text-base font-bold outline-none">
-      <input
-        type="text"
-        id="punishmentTitleInput"
-        placeholder="e.g. No sweet treats today"
-        class="flex-1 surface-soft rounded-xl px-3.5 py-2 text-xs md:text-sm font-semibold outline-none">
-      <button
-        type="button"
-        onclick="submitNewPunishment()"
-        class="px-4 py-2 rounded-xl themed-secondary-btn font-bold text-xs active:scale-95 transition shrink-0 cursor-pointer"
-        id="addPunishmentBtn"
-      >
-        + Add
-      </button>
-    </div>
-  </div>
+              <div class="flex items-center gap-2">
+                <input
+                  type="text"
+                  id="punishmentEmojiInput"
+                  value="🥀"
+                  maxlength="4"
+                  class="w-14 surface-soft rounded-xl px-2.5 py-2 text-center text-base font-bold outline-none">
+                <input
+                  type="text"
+                  id="punishmentTitleInput"
+                  placeholder="e.g. No sweet treats today"
+                  class="flex-1 surface-soft rounded-xl px-3.5 py-2 text-xs md:text-sm font-semibold outline-none">
+                <button
+                  type="button"
+                  onclick="submitNewPunishment()"
+                  class="px-4 py-2 rounded-xl themed-secondary-btn font-bold text-xs active:scale-95 transition shrink-0 cursor-pointer"
+                  id="addPunishmentBtn"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
 
-  <!-- Modo de envío al chat: 1 castigo directo o 2 para elegir -->
-  <div class="surface-card rounded-[24px] p-4 space-y-3">
-    <div class="flex items-center justify-between gap-2 flex-wrap">
-      <span class="text-xs font-bold" id="punishmentSendModeLabel">Send to Chat as Card</span>
-      <div class="inline-flex rounded-xl surface-soft p-1 gap-1">
-        <button
-          type="button"
-          id="punishmentModeSingleBtn"
-          onclick="setPunishmentSendMode('single')"
-          class="px-3 py-1 rounded-lg themed-accent-btn font-bold text-xs transition cursor-pointer"
-        >
-          1 Choice
-        </button>
-        <button
-          type="button"
-          id="punishmentModePickTwoBtn"
-          onclick="setPunishmentSendMode('pick_two')"
-          class="px-3 py-1 rounded-lg opacity-75 font-bold text-xs transition cursor-pointer"
-        >
-          Pick 1 of 2
-        </button>
-      </div>
-    </div>
+            <div class="surface-card rounded-[24px] p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold" id="punishmentSendModeLabel">Send to Chat as Card</span>
+                <div class="inline-flex rounded-xl surface-soft p-1 gap-1">
+                  <button
+                    type="button"
+                    id="punishmentModeSingleBtn"
+                    onclick="setPunishmentSendMode('single')"
+                    class="px-3 py-1 rounded-lg themed-accent-btn font-bold text-xs transition cursor-pointer"
+                  >
+                    1 Choice
+                  </button>
+                  <button
+                    type="button"
+                    id="punishmentModePickTwoBtn"
+                    onclick="setPunishmentSendMode('pick_two')"
+                    class="px-3 py-1 rounded-lg opacity-75 font-bold text-xs transition cursor-pointer"
+                  >
+                    Pick 1 of 2
+                  </button>
+                </div>
+              </div>
 
-    <p id="punishmentSelectionHint" class="text-[11px] opacity-75">
-      Select 1 punishment to assign directly in chat.
-    </p>
+              <p id="punishmentSelectionHint" class="text-[11px] opacity-75">
+                Select 1 punishment to assign directly in chat.
+              </p>
 
-    <div id="punishmentsManageList" class="space-y-2"></div>
+              <div id="punishmentsManageList" class="space-y-2"></div>
 
-    <button
-      type="button"
-      id="sendPunishmentCardBtn"
-      onclick="sendPunishmentToChat()"
-      class="w-full py-2.5 rounded-2xl themed-accent-btn font-bold text-xs md:text-sm shadow-sm active:scale-95 transition cursor-pointer"
-    >
-      <svg class="inline w-4 h-4 mr-1 align-[-3px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-chat"></use></svg>
-      <span id="sendPunishmentCardBtnText">Send Punishment Card</span>
-    </button>
-  </div>
-</div>
+              <button
+                type="button"
+                id="sendPunishmentCardBtn"
+                onclick="sendPunishmentToChat()"
+                class="w-full py-2.5 rounded-2xl themed-accent-btn font-bold text-xs md:text-sm shadow-sm active:scale-95 transition cursor-pointer"
+              >
+                <svg class="inline w-4 h-4 mr-1 align-[-3px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-chat"></use></svg>
+                <span id="sendPunishmentCardBtnText">Send Punishment Card</span>
+              </button>
+            </div>
+          </div>
 
           <div class="surface-soft rounded-2xl px-4 py-3 flex items-center justify-between">
             <span data-i18n="availableBalance" class="text-xs font-bold opacity-80">Available Balance</span>
@@ -1647,7 +1621,7 @@
           <div id="fullShopList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
 
-        <!-- TAB 6: SETTINGS -->
+        <!-- Configuracion -->
         <section id="view-settings" class="hidden space-y-5 animate-pop">
           <div>
             <h2 data-i18n="settingsTitle" class="text-xl md:text-2xl font-bold">Settings ⋆˙⟡</h2>
@@ -1881,6 +1855,7 @@
           </div>
         </section>
 
+        <!-- Articulos diarios -->
         <section id="view-articles" class="hidden space-y-4 animate-pop">
           <div>
             <h2 data-i18n="navArticles" class="text-xl md:text-2xl font-bold">Articles</h2>
@@ -1916,7 +1891,7 @@
     </div>
   </div>
 
-    <!-- Barra de navegación inferior (móvil) -->
+  <!-- Barra de navegacion de abajo para celu -->
   <nav id="bottomNavBar" aria-label="Mobile navigation" class="nav-bar md:hidden fixed bottom-0 left-0 right-0 z-30 pb-safe hidden">
     <div class="max-w-md mx-auto grid grid-cols-7 py-2.5 px-1">
       <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center gap-1 py-1 bottom-nav-active transition-colors cursor-pointer">
@@ -1957,7 +1932,7 @@
     </div>
   </nav>
 
-  <!-- MODAL 1: LOG POINTS -->
+  <!-- Modal para sumar o restar puntos -->
   <div id="pointsModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
     <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop">
       <div class="flex items-center justify-between">
@@ -1980,7 +1955,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: ADD REWARD -->
+  <!-- Modal para agregar premio a la tienda -->
   <div id="addRewardModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
     <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop">
       <div class="flex items-center justify-between">
@@ -2005,7 +1980,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: ADD TASK -->
+  <!-- Modal para agregar tarea nueva -->
   <div id="addTaskModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4 overflow-y-auto">
     <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop my-auto">
       <div class="flex items-center justify-between">
@@ -2083,7 +2058,7 @@
     </div>
   </div>
 
-  <!-- MODAL 4: SUBMIT PROOF -->
+  <!-- Modal para adjuntar foto/video de prueba -->
   <div id="submitProofModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4 overflow-y-auto">
     <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop my-auto">
       <div class="flex items-center justify-between">
@@ -2122,7 +2097,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: REVIEW SUBMISSION -->
+  <!-- Modal para revisar la entrega (owner) -->
   <div id="reviewTaskModal" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4 overflow-y-auto">
     <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop my-auto">
       <div class="flex items-center justify-between">
@@ -2163,12 +2138,12 @@
     </div>
   </div>
 
-  <!-- MODAL 6: FULLSCREEN IMAGE -->
+  <!-- Visor de foto en pantalla completa -->
   <div id="fullscreenImageModal" onclick="closeModal('fullscreenImageModal')" class="fixed inset-0 bg-black/85 z-50 hidden flex items-center justify-center p-4 cursor-zoom-out">
     <img id="fullscreenImageEl" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Full screen proof" class="max-w-full max-h-full rounded-2xl shadow-2xl object-contain">
   </div>
 
-  <!-- MODAL 7: OWNER PIN -->
+  <!-- Modal para poner el PIN del owner -->
   <div id="pinModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
     <form autocomplete="off" onsubmit="event.preventDefault(); submitOwnerPin();" class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop">
       <div class="flex items-center justify-between">
@@ -2190,7 +2165,7 @@
     </form>
   </div>
 
-  <!-- MODAL 8: NOTIFICATIONS CENTER -->
+  <!-- Modal de notificaciones -->
   <div id="alertsModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
     <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop max-h-[82vh] flex flex-col">
       <div class="flex items-center justify-between shrink-0">
@@ -2210,7 +2185,7 @@
     </div>
   </div>
 
-  <!-- MODAL 9: RESET CONFIRMATION -->
+  <!-- Confirmacion para resetear el espacio -->
   <div id="resetModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="surface-card w-full max-w-xs rounded-[28px] p-6 text-center space-y-4 animate-pop">
       <div id="resetModalEmoji" class="flex justify-center gap-2">
@@ -2226,7 +2201,7 @@
     </div>
   </div>
 
-  <!-- MODAL 10: CONFIRM ANIMAL CHANGE -->
+  <!-- Confirmacion para cambiar de animalito -->
   <div id="confirmAnimalModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="surface-card w-full max-w-xs rounded-[28px] p-6 text-center space-y-4 animate-pop">
       <div id="confirmAnimalEmoji" class="flex justify-center">
@@ -2244,7 +2219,7 @@
     </div>
   </div>
 
-  <!-- TOAST -->
+  <!-- Aviso flotante (toast) -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-3">
     <div class="px-4 py-2.5 rounded-full bg-[#2E3331] text-white text-xs font-bold shadow-lg flex items-center gap-2">
       <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#icon-sparkle"></use></svg>
@@ -2253,9 +2228,9 @@
   </div>
 
   <script type="module" src="./app.js"></script>
-  <!-- Cloudflare Web Analytics -->
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "94408c3e2a324d2a94d0492c3503ccf8"}'></script><!-- End Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "94408c3e2a324d2a94d0492c3503ccf8"}'></script>
   <script>
+    // Si estamos en modo Angel, sacamos cualquier huella que se haya metido dinamicamente
     (function() {
       function cleanAngelModePaws() {
         const body = document.body;
