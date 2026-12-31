@@ -969,7 +969,11 @@
             <span data-i18n="language">Language</span>
             <select id="welcomeLanguageSelect" onchange="setLanguage(this.value)" class="rounded-xl px-2.5 py-1 themed-input font-bold text-xs">
               <option value="en">English</option>
-              <option value="es">Español</option>
+              <option value="es">Spanish</option>
+              <option value="pt">Portuguese</option>
+              <option value="fr">French</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
             </select>
           </label>
           <label class="inline-flex items-center gap-2 text-xs font-semibold">
@@ -1807,7 +1811,11 @@
                   <span data-i18n="language" class="font-bold text-sm">Language</span>
                   <select id="settingsLanguageSelect" onchange="setLanguage(this.value)" class="px-3 py-1.5 rounded-xl themed-input font-bold text-xs focus:outline-none cursor-pointer">
                     <option value="en">English</option>
-                    <option value="es">Español</option>
+                    <option value="es">Spanish</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="fr">French</option>
+                    <option value="ja">Japanese</option>
+                    <option value="ko">Korean</option>
                   </select>
                 </div>
                 <div class="flex items-center justify-between gap-2">
@@ -1821,6 +1829,38 @@
                   </div>
                   <button type="button" onclick="toggleTheme()" data-i18n="switchDayNightBtn"
                     class="px-4 py-2 rounded-full themed-secondary-btn font-bold text-xs active:scale-95 transition cursor-pointer">Switch Day/Night</button>
+                </div>
+              </div>
+
+              <div class="surface-card rounded-[24px] p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-sm font-bold" data-i18n="fontSize">Tamaño de letra</div>
+                    <div class="text-xs opacity-70" id="fontSizeHintText">
+                      Ajusta la escala general de textos y tarjetas
+                    </div>
+                  </div>
+                  <select id="settingsFontSizeSelect" onchange="setFontSize(this.value)"
+                    class="px-3 py-1.5 rounded-xl themed-input text-xs font-bold focus:outline-none">
+                    <option value="small" data-i18n="fontSizeSmall">Pequeña</option>
+                    <option value="medium" data-i18n="fontSizeMedium">Mediana</option>
+                    <option value="large" data-i18n="fontSizeLarge">Grande</option>
+                  </select>
+                </div>
+              
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" id="fontSizeBtn-small" onclick="setFontSize('small')"
+                    class="py-2 px-3 rounded-2xl text-xs font-bold surface-soft transition cursor-pointer">
+                    <span class="text-[11px]" data-i18n="fontSizeSmall">Pequeña</span>
+                  </button>
+                  <button type="button" id="fontSizeBtn-medium" onclick="setFontSize('medium')"
+                    class="py-2 px-3 rounded-2xl text-xs font-bold surface-soft transition cursor-pointer">
+                    <span class="text-sm" data-i18n="fontSizeMedium">Mediana</span>
+                  </button>
+                  <button type="button" id="fontSizeBtn-large" onclick="setFontSize('large')"
+                    class="py-2 px-3 rounded-2xl text-xs font-bold surface-soft transition cursor-pointer">
+                    <span class="text-base" data-i18n="fontSizeLarge">Grande</span>
+                  </button>
                 </div>
               </div>
 
