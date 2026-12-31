@@ -1236,9 +1236,9 @@ let manualThemeOverride = null;
 let state = JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA));
 let currentPointsMode = 'add';
 let currentActiveTab = 'home';
+const SUPPORTED_LANGUAGES = ['en', 'es', 'pt', 'fr', 'ja', 'ko'];
 let currentLanguage = SUPPORTED_LANGUAGES.includes(localStorage.getItem('bunnyPoints_language')) ? localStorage.getItem('bunnyPoints_language') : 'en';
 
-const SUPPORTED_LANGUAGES = ['en', 'es', 'pt', 'fr', 'ja', 'ko'];
 const FONT_SIZE_SCALES = {
   small: '92%',
   medium: '100%',
