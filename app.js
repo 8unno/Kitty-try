@@ -381,12 +381,18 @@ function getAnimalDefaultName(animalKey = currentAnimal) {
 
 function getAllowedPalettesForAnimal(animalKey = currentAnimal) {
   const palettes = [...BASE_PALETTES, ANIMAL_SIGNATURE_PALETTES[normalizeAnimalKey(animalKey)]];
-  if (state.premiumThemeUnlocked === true) palettes.push(PREMIUM_THEME_KEY);
+  if (activeRoomCode && state.premiumThemeUnlocked === true) palettes.push(PREMIUM_THEME_KEY);
   return palettes;
 }
 
 function isPaletteAllowedForAnimal(palette, animalKey = currentAnimal) {
   return getAllowedPalettesForAnimal(animalKey).includes(palette);
+}
+
+function getEffectivePalette() {
+  return isPaletteAllowedForAnimal(currentPalette)
+    ? currentPalette
+    : ANIMAL_SIGNATURE_PALETTES[normalizeAnimalKey(currentAnimal)];
 }
 
 function getPaletteLabel(palette, isDark = false) {
@@ -408,13 +414,13 @@ function renderPaletteOptions() {
       const text = getPaletteLabel(paletteKey, false).replace(/\s*(?:\((?:Día|Noche|Day|Night|Dia|Noite|Jour|Nuit|Nocturne|주간|야간)\)|（(?:昼|夜)）)$/i, '');
       return `<option value="${paletteKey}">${escapeHtml(text)}</option>`;
     }).join('');
-    select.value = allowed.includes(currentPalette) ? currentPalette : allowed[0];
+    select.value = getEffectivePalette();
   });
 }
 
 function syncPaletteToCurrentAnimal(announceIfSwitched = false) {
   const allowed = getAllowedPalettesForAnimal(currentAnimal);
-  if (!allowed.includes(currentPalette)) {
+  if (currentPalette !== PREMIUM_THEME_KEY && !allowed.includes(currentPalette)) {
     currentPalette = ANIMAL_SIGNATURE_PALETTES[normalizeAnimalKey(currentAnimal)];
     try { localStorage.setItem('bunnyPoints_palette', currentPalette); } catch (e) {}
     if (announceIfSwitched) {
@@ -1545,7 +1551,7 @@ async function callPushWorker(path, payload) {
   let { response, result } = await sendRequest(payload);
 
   // Compatibilidad automática si el Worker solo acepta prefijo BUNNY-XXXX
-  if (!response.ok && result.error && /invalid .*room code/i.test(result.error) && payload.roomCode) {
+  if (path !== '/redeem-theme' && !response.ok && result?.error && /invalid .*room code/i.test(result.error) && payload.roomCode) {
     const compatRoomCode = toWorkerRoomCode(payload.roomCode);
     if (compatRoomCode !== payload.roomCode) {
       ({ response, result } = await sendRequest({
@@ -1556,7 +1562,9 @@ async function callPushWorker(path, payload) {
     }
   }
 
-  if (!response.ok) throw new Error(result.error || `Push service error (${response.status})`);
+  if (!response.ok) {
+    throw Object.assign(new Error(result?.error || `Push service error (${response.status})`), { status: response.status });
+  }
   return result;
 }
 
@@ -2121,6 +2129,7 @@ async function connectToRoom(roomCode, startAsOwner = false) {
   }
 
   activeRoomCode = roomCode;
+  deferredRemoteSnapshot = null;
   isOwnerMode = startAsOwner;
   saveSavedRoleForRoom(roomCode, isOwnerMode);
   manualThemeOverride = null;
@@ -2135,7 +2144,7 @@ async function connectToRoom(roomCode, startAsOwner = false) {
   } catch (e) {}
 
   const cached = loadLocalRoomBackup(roomCode);
-  if (cached) state = cached;
+  state = cached || JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA));
 
   currentAnimal = normalizeAnimalKey(state.animalType || currentAnimal);
   try { localStorage.setItem('bunnyPoints_animal', currentAnimal); } catch (e) {}
@@ -2304,6 +2313,11 @@ function submitOwnerPin() {
 }
 
 function setThemePalette(palette) {
+  if (palette === PREMIUM_THEME_KEY && !isPaletteAllowedForAnimal(palette)) {
+    renderPaletteOptions();
+    showToast(tx('premiumThemeDesc'));
+    return;
+  }
   if (!ALL_PALETTES.includes(palette)) {
     currentPalette = 'blush';
   } else if (!isPaletteAllowedForAnimal(palette, currentAnimal)) {
@@ -2333,27 +2347,28 @@ function applyEffectiveTheme() {
   syncPaletteToCurrentAnimal(false);
   const mode = getEffectiveMode();
   const isDark = mode === 'dark';
-  document.body.setAttribute('data-palette', currentPalette);
+  const palette = getEffectivePalette();
+  document.body.setAttribute('data-palette', palette);
   document.body.setAttribute('data-mode', mode);
-
-  renderPaletteOptions();
 
   document.getElementById('moonIcon').classList.toggle('hidden', isDark);
   document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
 
   const label = document.getElementById('themeModeLabel');
-  if (label) label.textContent = getPaletteLabel(currentPalette, isDark);
+  if (label) label.textContent = getPaletteLabel(palette, isDark);
 }
 
 function renderPremiumThemeCard() {
-  const unlocked = state.premiumThemeUnlocked === true;
+  const unlocked = Boolean(activeRoomCode) && state.premiumThemeUnlocked === true;
   const status = document.getElementById('premiumThemeStatus');
   const form = document.getElementById('premiumThemeRedeemForm');
   const input = document.getElementById('premiumThemeCodeInput');
   if (status) {
-    status.textContent = unlocked
-      ? tx('premiumThemeUnlocked')
-      : tx('premiumThemeDesc');
+    const message = tx(unlocked ? 'premiumThemeUnlocked' : 'premiumThemeDesc');
+    if (status.textContent !== message) status.textContent = message;
+  }
+  if (unlocked && form?.contains(document.activeElement)) {
+    document.getElementById('settingsPaletteSelect')?.focus();
   }
   if (form) form.classList.toggle('hidden', unlocked);
   if (input && unlocked) input.value = '';
@@ -2367,6 +2382,7 @@ async function redeemPremiumTheme(event) {
   const button = document.getElementById('premiumThemeRedeemBtn');
   if (button?.disabled) return;
   const roomCode = activeRoomCode;
+  const user = currentUser;
   const code = String(input?.value || '').trim().toUpperCase().replace(/\s+/g, '');
 
   if (code.length < 6) {
@@ -2392,21 +2408,29 @@ async function redeemPremiumTheme(event) {
       code,
       theme: PREMIUM_THEME_KEY
     });
-    if (result.theme && result.theme !== PREMIUM_THEME_KEY) {
+    if (result?.success !== true || result.theme !== PREMIUM_THEME_KEY) {
       throw new Error('Unexpected theme entitlement.');
     }
-    if (roomCode !== activeRoomCode) return;
+    const roomRef = getRoomDocRef(roomCode);
+    const snapshot = await getDoc(roomRef);
+    let redeemedAt = snapshot.data()?.premiumThemeRedeemedAt;
+    if (snapshot.data()?.premiumThemeUnlocked !== true) {
+      redeemedAt = Date.now();
+      await updateDoc(roomRef, { premiumThemeUnlocked: true, premiumThemeRedeemedAt: redeemedAt });
+    }
+    if (roomCode !== activeRoomCode || user !== currentUser) return;
     state.premiumThemeUnlocked = true;
-    state.premiumThemeRedeemedAt = Date.now();
-    currentPalette = PREMIUM_THEME_KEY;
-    try { localStorage.setItem('bunnyPoints_palette', currentPalette); } catch (e) {}
-    await saveState();
-    applyEffectiveTheme();
+    if (redeemedAt !== undefined) state.premiumThemeRedeemedAt = redeemedAt;
+    saveLocalRoomBackup(roomCode, state);
+    setThemePalette(PREMIUM_THEME_KEY);
     renderPremiumThemeCard();
-    showToast(t('Celestial Pearl unlocked!', '¡Perla Celestial desbloqueado!'));
+    showToast(tx('premiumThemeUnlocked'));
   } catch (error) {
-    console.warn('Theme code verification failed:', error);
-    showToast(t('That code is invalid, expired, or already used.', 'Ese código no es válido, venció o ya fue usado.'));
+    if (roomCode !== activeRoomCode || user !== currentUser) return;
+    showToast([400, 409, 410, 422].includes(error.status)
+      ? t('The service rejected this purchase code.', 'El servicio rechazó este código de compra.')
+      : t('The theme could not be activated. Check your connection or contact support if the problem continues.',
+          'No se pudo activar el tema. Revisá tu conexión o contactá con soporte si el problema continúa.'));
   } finally {
     if (button) {
       button.disabled = false;
@@ -3680,7 +3704,9 @@ async function confirmResetApp() {
     partnerName: keepPartner,
     partnerRole: keepRole,
     ownerPin: keepPin,
-    ownerUid: keepOwnerUid
+    ownerUid: keepOwnerUid,
+    premiumThemeUnlocked: state.premiumThemeUnlocked === true,
+    ...(state.premiumThemeRedeemedAt !== undefined && { premiumThemeRedeemedAt: state.premiumThemeRedeemedAt })
   };
   closeModal('resetModal');
   await saveState();
@@ -3979,7 +4005,7 @@ function renderPresenceAndChat() {
   const msgs = state.messages || [];
   if (msgs.length === 0) {
     container.innerHTML = `
-      <div class="my-auto text-center py-8 px-4 space-y-1.5 opacity-75">
+      <div class="celestial-chat-empty my-auto text-center py-8 px-4 space-y-1.5 opacity-75">
         <div class="flex justify-center gap-2">${animalIconSvg(currentAnimal, 'w-8 h-8')}${iconSvg('chat', 'w-8 h-8')}</div>
         <div class="text-sm font-bold">${t(`Say hi to ${escapeHtml(partnerDisplayName)}!`, `¡Saludá a ${escapeHtml(partnerDisplayName)}!`)}</div>
         <div class="text-xs">${t('Messages sync live between both devices.', 'Los mensajes se sincronizan en vivo entre ambos dispositivos.')}</div>
@@ -4445,7 +4471,7 @@ function renderAll() {
       <span class="font-bold text-sm ${item.amount >= 0 ? 'text-[#5EB589]' : 'themed-highlight-text'} shrink-0">
         ${item.amount >= 0 ? '+' : ''}${item.amount} ${t('pts', 'pts', 'ポイント', 'pts', 'pts', '포인트')}
       </span>
-    </div>`).join('') : `<div class="surface-card rounded-[24px] p-6 text-center text-sm opacity-70 md:col-span-2">${t('Your ledger is clean and ready for good deeds!', '¡Tu historial está limpio y listo para sumar puntos!', '履歴はまだありません。ポイントを記録して実績を作りましょう！', 'Seu histórico está vazio. Registre pontos e comece a acumular conquistas!', 'Votre historique est vide. Enregistrez des points pour commencer à accomplir de belles choses !', '아직 내역이 없습니다. 포인트를 기록하고 좋은 일을 시작해 보세요!')}</div>`;
+    </div>`).join('') : `<div class="celestial-ledger-empty surface-card rounded-[24px] p-6 text-center text-sm opacity-70 md:col-span-2">${t('Your ledger is clean and ready for good deeds!', '¡Tu historial está limpio y listo para sumar puntos!', '履歴はまだありません。ポイントを記録して実績を作りましょう！', 'Seu histórico está vazio. Registre pontos e comece a acumular conquistas!', 'Votre historique est vide. Enregistrez des points pour commencer à accomplir de belles choses !', '아직 내역이 없습니다. 포인트를 기록하고 좋은 일을 시작해 보세요!')}</div>`;
 
   const partnerNameEl = document.getElementById('partnerNameDisplay');
   const partnerBtnEl = document.getElementById('partnerCardActionBtn');

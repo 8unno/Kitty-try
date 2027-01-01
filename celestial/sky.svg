@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940">
+  <defs>
+    <radialGradient id="cloud" cx=".45" cy=".47" r=".52">
+      <stop stop-color="#fffafd" stop-opacity=".94"/><stop offset=".63" stop-color="#fff5fc" stop-opacity=".68"/><stop offset="1" stop-color="#ebe6fc" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pearl" cx=".31" cy=".25" r=".8">
+      <stop stop-color="#fff"/><stop offset=".3" stop-color="#fff8f2"/><stop offset=".65" stop-color="#e8d6ef"/><stop offset=".87" stop-color="#baa9de"/><stop offset="1" stop-color="#fff7fe"/>
+    </radialGradient>
+    <linearGradient id="silk" x2=".83" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffecf7" stop-opacity="0"/><stop offset=".21" stop-color="#fff8fd"/><stop offset=".46" stop-color="#e5bce9"/><stop offset=".62" stop-color="#fff8fb"/><stop offset=".85" stop-color="#eed5fa"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="star" d="M0-14C1-5 5-1 14 0 5 1 1 5 0 14-1 5-5 1-14 0-5-1-1-5 0-14Z"/>
+    <g id="bead"><circle r="13" fill="url(#pearl)" stroke="#fff7fb" stroke-width="1"/><ellipse cx="-4" cy="-5" rx="4" ry="2" fill="#fff" opacity=".72" transform="rotate(-27)"/></g>
+  </defs>
+  <g fill="url(#cloud)">
+    <ellipse cx="56" cy="105" rx="400" ry="168"/><ellipse cx="267" cy="25" rx="270" ry="123"/>
+    <ellipse cx="1370" cy="340" rx="280" ry="197"/><ellipse cx="1480" cy="487" rx="240" ry="225"/>
+    <ellipse cx="240" cy="949" rx="440" ry="210"/><ellipse cx="-11" cy="797" rx="230" ry="222"/>
+    <ellipse cx="1203" cy="898" rx="340" ry="120"/><ellipse cx="864" cy="22" rx="285" ry="95"/>
+  </g>
+  <g fill="url(#silk)" opacity=".77">
+    <path d="M-45 685c170-48 188 108 332 124 57 7 100-42 150-49-63 24-60 76-158 69C139 818 108 693-45 708Z"/>
+    <path d="M1463 142c-101 32-111 91-54 134 77 60 46 119-45 157 53-47 90-92 28-139-75-56-57-124 71-173Z"/>
+  </g>
+  <g fill="#fffaf7">
+    <use href="#star" transform="translate(72 152) scale(1.4)"/><use href="#star" transform="translate(122 327) scale(.63)"/>
+    <use href="#star" transform="translate(278 55) scale(.55)"/><use href="#star" transform="translate(586 68) scale(.85)"/>
+    <use href="#star" transform="translate(1328 110) scale(1.35)"/><use href="#star" transform="translate(1381 352) scale(.8)"/>
+    <use href="#star" transform="translate(63 567) scale(.8)"/><use href="#star" transform="translate(176 777)"/>
+    <use href="#star" transform="translate(1283 775) scale(1.28)"/><use href="#star" transform="translate(1118 857) scale(.64)"/>
+    <use href="#star" transform="translate(1356 638) scale(.5)"/><use href="#star" transform="translate(476 893) scale(.64)"/>
+    <circle cx="91" cy="194" r="2"/><circle cx="99" cy="242" r="1.5"/><circle cx="234" cy="77" r="2"/><circle cx="1333" cy="199" r="2"/><circle cx="1322" cy="606" r="2"/><circle cx="144" cy="694" r="2"/><circle cx="600" cy="890" r="2"/>
+  </g>
+  <use href="#bead" transform="translate(95 98) scale(.82)"/><use href="#bead" transform="translate(1317 67) scale(1.32)"/>
+  <use href="#bead" transform="translate(1380 203) scale(.61)"/><use href="#bead" transform="translate(86 630) scale(1.11)"/>
+  <use href="#bead" transform="translate(260 846) scale(.63)"/><use href="#bead" transform="translate(1331 754) scale(.88)"/>
+</svg>

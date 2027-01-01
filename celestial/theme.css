@@ -1,0 +1,193 @@
+/* Decorative assets are loaded only while the premium palette is active. */
+body[data-palette="celestial-pearl"] {
+  --celestial-sky: radial-gradient(ellipse at 9% 10%, #f9def4, transparent 47%),
+    radial-gradient(ellipse at 89% 43%, #e6defd, transparent 55%),
+    radial-gradient(ellipse at 18% 85%, #d5deff, transparent 55%),
+    linear-gradient(135deg, #d6c8ee, #cdc9f4 56%, #ebe0fa);
+  --celestial-panel: linear-gradient(117deg, #fff9ffe8, #f3edffde 47%, #fceafaec);
+  --celestial-glass: linear-gradient(155deg, #fff9ff9e, #f6edff60 45%, #f8eafa91);
+  --celestial-rim: #fffaff;
+  --celestial-shine: #fff9fd;
+  --celestial-glow: #9d7bca3b;
+  background: var(--bg-main);
+}
+
+body[data-palette="celestial-pearl"][data-mode="dark"] {
+  --celestial-sky: radial-gradient(ellipse at 82% 13%, #403365, transparent 51%),
+    radial-gradient(ellipse at 13% 78%, #2e3466, transparent 55%), linear-gradient(135deg, #15142a, #202140);
+  --celestial-panel: linear-gradient(120deg, #302748, #252646 48%, #392947);
+  --celestial-glass: linear-gradient(145deg, #51427092, #272743b8 50%, #40304fa1);
+  --celestial-rim: #937eb5;
+  --celestial-shine: #d9c3ff43;
+  --celestial-glow: #09071b6b;
+}
+
+body[data-palette="celestial-pearl"] :is(#roomAsymmetricCircles, #welcomeAsymmetricCircles) {
+  background: var(--celestial-sky);
+}
+
+body[data-palette="celestial-pearl"] :is(#roomAsymmetricCircles, #welcomeAsymmetricCircles)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./sky.svg") center / cover no-repeat;
+}
+
+body[data-palette="celestial-pearl"][data-mode="dark"] :is(#roomAsymmetricCircles, #welcomeAsymmetricCircles)::after {
+  opacity: .38;
+}
+
+body[data-palette="celestial-pearl"] :is(#roomAsymmetricCircles, #welcomeAsymmetricCircles) > * {
+  display: none;
+}
+
+body[data-palette="celestial-pearl"] :is(.surface-card, .side-rail, .celestial-room, .nav-bar) {
+  background: var(--celestial-panel);
+  border: 1px solid var(--celestial-rim);
+  box-shadow: inset 0 1px 0 var(--celestial-shine), inset 0 0 17px var(--celestial-shine),
+    0 14px 26px -17px var(--celestial-glow), 0 3px 10px var(--celestial-glow);
+}
+
+body[data-palette="celestial-pearl"] .celestial-room {
+  border-radius: 30px;
+  padding: clamp(.875rem, 2.2vw, 2rem);
+  background: url("./feather.svg") right 12px top 4px / clamp(58px, 11vw, 134px) auto no-repeat, var(--celestial-glass);
+}
+
+body[data-palette="celestial-pearl"] .celestial-room > header { padding-inline-end: clamp(42px, 10vw, 124px); }
+
+body[data-palette="celestial-pearl"] .celestial-room > section:not(#view-home, #view-chat) > div:first-child {
+  border-radius: 22px;
+  padding: 1rem clamp(.875rem, 2vw, 1.5rem);
+  border: 1px solid var(--celestial-rim);
+  background: url("./feather.svg") right 6px top -4px / 100px auto no-repeat, var(--celestial-panel);
+  box-shadow: inset 0 1px 0 var(--celestial-shine);
+  flex-wrap: wrap;
+}
+
+body[data-palette="celestial-pearl"] :is(.themed-accent-btn, .side-nav-active, .themed-secondary-btn) {
+  background-image: linear-gradient(114deg, #fff7fb48, transparent 34%, #fff9ff4d 84%, transparent);
+  box-shadow: inset 0 1px 1px var(--celestial-shine), inset 0 -2px 6px #9e70bd30;
+}
+
+body[data-palette="celestial-pearl"] :is(.themed-input, .surface-soft) {
+  box-shadow: inset 0 1px 2px var(--celestial-shine);
+}
+
+body[data-palette="celestial-pearl"] .themed-input::placeholder { opacity: 1; }
+body[data-palette="celestial-pearl"] input[type="checkbox"] { accent-color: var(--accent-highlight); }
+body[data-palette="celestial-pearl"] :is(button, input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--accent-highlight);
+  outline-offset: 2px;
+}
+
+body[data-palette="celestial-pearl"] .hero-card {
+  border: 1px solid var(--celestial-rim);
+  background: url("./ribbon.svg") right -54px bottom -10px / min(58%, 280px) auto no-repeat,
+    radial-gradient(ellipse at 17% 4%, var(--celestial-shine), transparent 62%),
+    linear-gradient(125deg, var(--hero-grad-start), var(--hero-grad-end));
+  box-shadow: inset 0 1px 0 var(--celestial-shine), 0 12px 22px -12px var(--celestial-glow);
+}
+body[data-palette="celestial-pearl"] #heroEarsRow { filter: drop-shadow(0 3px 4px var(--celestial-glow)); }
+body[data-palette="celestial-pearl"] #heroEarsRow svg { animation: none; }
+
+body[data-palette="celestial-pearl"] .celestial-chat {
+  background: url("./sky.svg") center / cover no-repeat, var(--celestial-panel);
+}
+body[data-palette="celestial-pearl"][data-mode="dark"] .celestial-chat {
+  background: linear-gradient(#24213ca8, #252341d9), url("./sky.svg") center / cover no-repeat, var(--celestial-panel);
+}
+body[data-palette="celestial-pearl"] .celestial-chat > :is(div:first-child, form) { background: var(--celestial-panel); }
+body[data-palette="celestial-pearl"] .celestial-chat #chatMessageInput { min-width: 0; }
+body[data-palette="celestial-pearl"] .celestial-chat-empty { opacity: 1; }
+body[data-palette="celestial-pearl"] .celestial-chat-empty > div:first-child { display: none; }
+body[data-palette="celestial-pearl"] .celestial-chat-empty::before {
+  content: "";
+  display: block;
+  width: min(100%, 302px);
+  height: clamp(100px, 27vh, 185px);
+  margin: 0 auto .6rem;
+  background: url("./bunny.svg") center / contain no-repeat;
+}
+body[data-palette="celestial-pearl"] .celestial-chat-empty > div:last-child { font-size: .875rem; }
+
+body[data-palette="celestial-pearl"] .celestial-ledger-empty {
+  padding-block: 7rem 2.75rem;
+  opacity: 1;
+  background: url("./ribbon.svg") center top / min(100%, 460px) auto no-repeat,
+    url("./feather.svg") right bottom / 100px auto no-repeat, var(--celestial-panel);
+}
+
+body[data-palette="celestial-pearl"] :is(#premiumThemeCard, #tasksStreakCard) {
+  background: url("./feather.svg") right top / 82px auto no-repeat, var(--celestial-panel);
+}
+
+body[data-palette="celestial-pearl"] > [id$="Modal"] {
+  background-color: #29204080;
+}
+body[data-palette="celestial-pearl"][data-mode="dark"] > [id$="Modal"] {
+  background-color: #0e0d22b3;
+}
+body[data-palette="celestial-pearl"] > [id$="Modal"] > .surface-card {
+  background: url("./ribbon.svg") center top -15px / 162px auto no-repeat, var(--celestial-panel);
+  padding-top: 2.9rem;
+}
+body[data-palette="celestial-pearl"] #fullscreenImageModal > img {
+  border: 2px solid var(--celestial-rim);
+  box-shadow: 0 0 26px var(--celestial-shine);
+}
+
+@media (min-width: 1280px) {
+  body[data-palette="celestial-pearl"] .celestial-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+  }
+  body[data-palette="celestial-pearl"] #topNavigationBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .75rem;
+    padding: .85rem !important;
+    top: 1rem;
+    max-height: calc(100dvh - 2rem);
+    background: url("./feather.svg") right bottom / 135px auto no-repeat, var(--celestial-panel);
+  }
+  body[data-palette="celestial-pearl"] #topNavigationBar nav {
+    flex-direction: column;
+    align-items: stretch;
+    overflow: auto;
+  }
+  body[data-palette="celestial-pearl"] #topNavigationBar nav button {
+    min-height: 44px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+  body[data-palette="celestial-pearl"] #topNavigationBar > div:first-child { flex-wrap: wrap; margin: 0; }
+  body[data-palette="celestial-pearl"] #topNavigationBar > div:first-child > div:last-child { flex: 1 1 100%; }
+  body[data-palette="celestial-pearl"] #topNavigationBar > .themed-border {
+    margin: 0;
+    padding: .65rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--celestial-rim);
+    display: flex;
+    justify-content: space-between;
+  }
+  body[data-palette="celestial-pearl"] #headerRoleBtn { padding-inline: .45rem; }
+  body[data-palette="celestial-pearl"] .celestial-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-palette="celestial-pearl"] .celestial-room { grid-column: 1 / -1; grid-row: 1; }
+  body[data-palette="celestial-pearl"] .celestial-content > aside { position: static; min-width: 0; }
+}
+
+@media (max-width: 639px) {
+  body[data-palette="celestial-pearl"] .celestial-room { padding: .75rem; border-radius: 24px; }
+  body[data-palette="celestial-pearl"] .celestial-ledger-empty { padding-block: 6rem 2.5rem; }
+  body[data-palette="celestial-pearl"] .hero-card { background-position: right -28px bottom -3px, center, center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-palette="celestial-pearl"] :is(.animate-pop, .animate-wiggle, .animate-float-slow, .animate-float-delayed) {
+    animation: none;
+  }
+  body[data-palette="celestial-pearl"] :is(.surface-card, .themed-accent-btn, .themed-secondary-btn) { transition: none; }
+}

@@ -661,7 +661,7 @@
       color: var(--accent-highlight);
     }
 
-    /* Celestial Pearl — premium, image-free theme */
+    /* Celestial Pearl — palette tokens shared with the illustrated theme */
     body[data-palette="celestial-pearl"][data-mode="light"] {
       --bg-main: #F4F0FF;
       --bg-surface: rgba(255, 255, 255, 0.72);
@@ -710,47 +710,6 @@
       --circle-2: rgba(89, 91, 169, 0.25);
       --circle-3: rgba(227, 182, 241, 0.14);
       --shadow-soft: 0 20px 48px -20px rgba(5, 5, 22, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.13);
-    }
-
-    body[data-palette="celestial-pearl"] {
-      background-image:
-        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.92) 0 2px, transparent 3px),
-        radial-gradient(circle at 86% 21%, rgba(255, 255, 255, 0.84) 0 1.5px, transparent 2.5px),
-        radial-gradient(circle at 74% 79%, rgba(255, 255, 255, 0.76) 0 2px, transparent 3px),
-        radial-gradient(circle at 18% 78%, rgba(255, 225, 246, 0.72), transparent 27%),
-        radial-gradient(circle at 81% 12%, rgba(207, 216, 255, 0.72), transparent 31%),
-        linear-gradient(145deg, var(--bg-main), color-mix(in srgb, var(--bg-main) 72%, #E7D4FF));
-      background-attachment: fixed;
-    }
-
-    body[data-palette="celestial-pearl"] .surface-card,
-    body[data-palette="celestial-pearl"] .side-rail {
-      background-image:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.06)),
-        radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.82) 0 2px, transparent 3px);
-      backdrop-filter: blur(12px) saturate(1.15);
-      -webkit-backdrop-filter: blur(12px) saturate(1.15);
-      border-color: var(--border-soft);
-    }
-
-    body[data-palette="celestial-pearl"] .hero-card {
-      background-image:
-        radial-gradient(circle at 84% 28%, rgba(255, 255, 255, 0.88) 0 5px, rgba(255, 255, 255, 0.28) 6px 10px, transparent 11px),
-        radial-gradient(circle at 91% 58%, rgba(255, 255, 255, 0.74) 0 8px, rgba(255, 255, 255, 0.24) 9px 14px, transparent 15px),
-        linear-gradient(135deg, var(--hero-grad-start), var(--hero-grad-end));
-      border: 1px solid rgba(255, 255, 255, 0.78);
-    }
-
-    body[data-palette="celestial-pearl"] .surface-soft,
-    body[data-palette="celestial-pearl"] .themed-input {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-    }
-
-    body[data-palette="celestial-pearl"][data-mode="dark"] .surface-card,
-    body[data-palette="celestial-pearl"][data-mode="dark"] .side-rail {
-      background-image:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.09), transparent),
-        radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.48) 0 2px, transparent 3px);
     }
 
     /* Borde perlado suave para las tarjetas de los temas nuevos */
@@ -974,6 +933,7 @@
       border-radius: 9999px;
     }
   </style>
+  <link rel="stylesheet" href="./celestial/theme.css">
 </head>
 <body data-palette="bunny-cotton" data-mode="light" class="min-h-screen pb-28 md:pb-12 relative">
   <!-- Iconos SVG reutilizables -->
@@ -1166,7 +1126,7 @@
 
   <!-- Contenedor principal de la app -->
   <div id="mainAppContainer" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 md:pt-8 relative z-10 hidden">
-    <div class="flex flex-col gap-4 lg:gap-6">
+    <div class="celestial-layout flex flex-col gap-4 lg:gap-6">
 
       <!-- Barra de arriba (en desktop muestra las tabs y en celu solo botones rapidos) -->
       <aside id="topNavigationBar" aria-label="Primary navigation" class="flex items-center gap-1 md:gap-2 sticky top-2 z-20 side-rail rounded-[24px] p-2 !pr-4 md:p-3 md:!pr-7">
@@ -1282,7 +1242,7 @@
         </div>
       </aside>
 
-      <div class="grid xl:grid-cols-[minmax(180px,1fr)_minmax(0,4fr)_minmax(180px,1fr)] items-start gap-4 xl:gap-6">
+      <div class="celestial-content grid xl:grid-cols-[minmax(180px,1fr)_minmax(0,4fr)_minmax(180px,1fr)] items-start gap-4 xl:gap-6">
         <aside aria-label="Daily articles for dominants" class="hidden xl:block sticky top-24">
           <section class="surface-card rounded-[24px] p-4 space-y-3">
             <div class="flex items-center gap-2">
@@ -1293,7 +1253,7 @@
           </section>
         </aside>
 
-      <main class="min-w-0">
+      <main class="celestial-room min-w-0">
 
         <header class="flex items-center justify-between gap-2 mb-4 md:mb-6">
           <div class="min-w-0">
@@ -1505,7 +1465,7 @@
 
         <!-- Chat -->
         <section id="view-chat" class="hidden space-y-4 animate-pop">
-          <div class="chat-panel-size surface-card rounded-[28px] overflow-hidden flex flex-col">
+          <div class="celestial-chat chat-panel-size surface-card rounded-[28px] overflow-hidden flex flex-col">
             <div class="themed-border px-4 py-3.5 border-b flex items-center justify-between gap-2">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="relative w-10 h-10 rounded-full themed-secondary-btn flex items-center justify-center shrink-0">
@@ -1932,8 +1892,8 @@
                   </select>
                 </div>
                 <div class="flex items-center justify-between gap-2">
-                  <span data-i18n="colorTheme" class="font-bold text-sm">Color Theme</span>
-                  <select id="settingsPaletteSelect" onchange="setThemePalette(this.value)" class="px-3 py-1.5 rounded-xl themed-input font-bold text-xs focus:outline-none cursor-pointer"></select>
+                  <label for="settingsPaletteSelect" data-i18n="colorTheme" class="font-bold text-sm">Color Theme</label>
+                  <select id="settingsPaletteSelect" onchange="setThemePalette(this.value)" class="min-h-11 min-w-0 max-w-[65%] px-3 py-1.5 rounded-xl themed-input font-bold text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"></select>
                 </div>
                 <div class="themed-border flex items-center justify-between pt-1 border-t">
                   <div>
