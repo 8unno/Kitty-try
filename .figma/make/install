@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+# BunnyPoints is a static site and has no package dependencies.
+python3 --version
