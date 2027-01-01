@@ -651,8 +651,8 @@
     }
 
     /* Y si no hay foto de perfil ponemos una estrellita en su lugar */
-    body[data-animal="angel"] button[aria-label="Profile & Space"] > span:first-child:has(#headerDefaultPawIcon:not(.hidden))::after,
-    body[data-palette="angel-pearl"] button[aria-label="Profile & Space"] > span:first-child:has(#headerDefaultPawIcon:not(.hidden))::after,
+    body[data-animal="angel"] #headerProfileBadge > span:first-child:has(#headerDefaultPawIcon:not(.hidden))::after,
+    body[data-palette="angel-pearl"] #headerProfileBadge > span:first-child:has(#headerDefaultPawIcon:not(.hidden))::after,
     body[data-animal="angel"] div:has(> #partnerCardDefaultPaw:not(.hidden))::after,
     body[data-palette="angel-pearl"] div:has(> #partnerCardDefaultPaw:not(.hidden))::after {
       content: "✦";
@@ -1165,7 +1165,7 @@
             <span id="headerAlertDot" class="hidden absolute top-2 right-2.5 w-2.5 h-2.5 rounded-full bg-[#FF6B9D] border-2 border-white"></span>
           </button>
 
-          <button type="button" onclick="handleProfileBadgeClick()" aria-label="Profile & Space"
+          <button type="button" id="headerProfileBadge" onclick="handleProfileBadgeClick()" aria-label="Profile & Space"
             class="w-9 h-9 md:w-11 md:h-11 rounded-full themed-accent-btn border-2 border-white shadow-sm flex items-center justify-center active:scale-90 transition-transform relative shrink-0 cursor-pointer">
             <span class="w-full h-full rounded-full overflow-hidden flex items-center justify-center">
               <img id="headerProfileImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Profile" class="hidden w-full h-full object-cover">
@@ -1719,17 +1719,17 @@
                 </div>
                 <select id="profileTimezoneInput" class="w-full px-3.5 py-2.5 rounded-2xl themed-input text-xs font-semibold focus:outline-none">
                   <option value="" data-i18n="chooseTimeZone">Choose time zone</option>
-                  <option value="America/Argentina/Buenos_Aires">Argentina / Buenos Aires (GMT-3)</option>
-                  <option value="America/Mexico_City">Mexico City (CST/CDT)</option>
-                  <option value="America/Bogota">Bogotá / Lima (GMT-5)</option>
-                  <option value="America/Santiago">Santiago (GMT-4/-3)</option>
-                  <option value="America/New_York">New York / Eastern Time</option>
-                  <option value="America/Chicago">Chicago / Central Time</option>
-                  <option value="America/Denver">Denver / Mountain Time</option>
-                  <option value="America/Los_Angeles">Los Angeles / Pacific Time</option>
-                  <option value="Europe/Madrid">Madrid / Paris / Berlin (CET)</option>
-                  <option value="Europe/London">London (GMT/BST)</option>
-                  <option value="Asia/Tokyo">Tokyo (JST)</option>
+                  <option value="America/Argentina/Buenos_Aires" data-i18n="timezoneArgentina">Argentina / Buenos Aires (GMT-3)</option>
+                  <option value="America/Mexico_City" data-i18n="timezoneMexicoCity">Mexico City (CST/CDT)</option>
+                  <option value="America/Bogota" data-i18n="timezoneBogota">Bogotá / Lima (GMT-5)</option>
+                  <option value="America/Santiago" data-i18n="timezoneSantiago">Santiago (GMT-4/-3)</option>
+                  <option value="America/New_York" data-i18n="timezoneNewYork">New York / Eastern Time</option>
+                  <option value="America/Chicago" data-i18n="timezoneChicago">Chicago / Central Time</option>
+                  <option value="America/Denver" data-i18n="timezoneDenver">Denver / Mountain Time</option>
+                  <option value="America/Los_Angeles" data-i18n="timezoneLosAngeles">Los Angeles / Pacific Time</option>
+                  <option value="Europe/Madrid" data-i18n="timezoneCentralEurope">Madrid / Paris / Berlin (CET)</option>
+                  <option value="Europe/London" data-i18n="timezoneLondon">London (GMT/BST)</option>
+                  <option value="Asia/Tokyo" data-i18n="timezoneTokyo">Tokyo (JST)</option>
                 </select>
                 <button type="button" onclick="saveLocalTimeProfile()" data-i18n="saveTimeZoneBtn"
                   class="w-full py-2.5 rounded-2xl themed-secondary-btn font-bold text-xs active:scale-95 transition cursor-pointer">Save time zone</button>
@@ -1832,8 +1832,8 @@
                 <div class="flex items-center justify-between gap-2">
                   <div>
                     <div class="text-sm font-bold" data-i18n="fontSize">Tamaño de letra</div>
-                    <div class="text-xs opacity-70" id="fontSizeHintText">
-                      Ajusta la escala general de textos y tarjetas
+                    <div class="text-xs opacity-70" id="fontSizeHintText" data-i18n="fontSizeHint">
+                      Adjust the scale of text and cards
                     </div>
                   </div>
                   <select id="settingsFontSizeSelect" onchange="setFontSize(this.value)"
@@ -1842,21 +1842,6 @@
                     <option value="medium" data-i18n="fontSizeMedium">Mediana</option>
                     <option value="large" data-i18n="fontSizeLarge">Grande</option>
                   </select>
-                </div>
-              
-                <div class="grid grid-cols-3 gap-2">
-                  <button type="button" id="fontSizeBtn-small" onclick="setFontSize('small')"
-                    class="py-2 px-3 rounded-2xl text-xs font-bold surface-soft transition cursor-pointer">
-                    <span class="text-[11px]" data-i18n="fontSizeSmall">Pequeña</span>
-                  </button>
-                  <button type="button" id="fontSizeBtn-medium" onclick="setFontSize('medium')"
-                    class="py-2 px-3 rounded-2xl text-xs font-bold surface-soft transition cursor-pointer">
-                    <span class="text-sm" data-i18n="fontSizeMedium">Mediana</span>
-                  </button>
-                  <button type="button" id="fontSizeBtn-large" onclick="setFontSize('large')"
-                    class="py-2 px-3 rounded-2xl text-xs font-bold surface-soft transition cursor-pointer">
-                    <span class="text-base" data-i18n="fontSizeLarge">Grande</span>
-                  </button>
                 </div>
               </div>
 

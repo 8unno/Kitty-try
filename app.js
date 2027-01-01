@@ -303,15 +303,6 @@ function applyFontSize(size = currentFontSize) {
 
   const select = document.getElementById('settingsFontSizeSelect');
   if (select) select.value = currentFontSize;
-
-  ['small', 'medium', 'large'].forEach(key => {
-    const btn = document.getElementById(`fontSizeBtn-${key}`);
-    if (!btn) return;
-    const active = key === currentFontSize;
-    btn.classList.toggle('themed-accent-btn', active);
-    btn.classList.toggle('surface-soft', !active);
-    btn.setAttribute('aria-pressed', String(active));
-  });
 }
 
 function setFontSize(size) {
@@ -346,8 +337,9 @@ function tx(key, values = {}) {
   );
 }
 
-function t(en, es) {
-  return currentLanguage === 'es' ? es : en;
+function t(en, es, ja = en, pt = en, fr = en, ko = en) {
+  const translations = { en, es, pt, fr, ja, ko };
+  return translations[currentLanguage] || en;
 }
 
 function translateStaticDom() {
@@ -919,13 +911,21 @@ function toggleDiscreetMoonMode() {
     const appName = currentLanguage === 'es' ? 'Fase Lunar' : 'Moon Phase';
     showToast(t(
       `Discreet mode ON: reinstall app to show as "${appName}" 🌙`,
-      `Modo discreto activado: reinstalá la app para verla como "${appName}" 🌙`
+      `Modo discreto activado: reinstalá la app para verla como "${appName}" 🌙`,
+      `控えめモードを有効にしました。"${appName}"として表示するにはアプリを再インストールしてください 🌙`,
+      `Modo discreto ativado: reinstale o app para exibi-lo como "${appName}" 🌙`,
+      `Mode discret activé : réinstallez l’application pour l’afficher sous le nom "${appName}" 🌙`,
+      `숨김 모드가 켜졌습니다. "${appName}"으로 표시하려면 앱을 다시 설치하세요 🌙`
     ));
   } else {
     const brandName = getAnimalConfig(currentAnimal).brandName;
     showToast(t(
       `Discreet mode OFF: reinstall app to restore "${brandName}"`,
-      `Modo discreto desactivado: reinstalá la app para volver a "${brandName}"`
+      `Modo discreto desactivado: reinstalá la app para volver a "${brandName}"`,
+      `控えめモードをオフにしました。"${brandName}"に戻すにはアプリを再インストールしてください`,
+      `Modo discreto desativado: reinstale o app para restaurar "${brandName}"`,
+      `Mode discret désactivé : réinstallez l’application pour rétablir "${brandName}"`,
+      `숨김 모드가 꺼졌습니다. "${brandName}"으로 복원하려면 앱을 다시 설치하세요`
     ));
   }
 }
@@ -965,40 +965,44 @@ function applyAnimalBranding() {
   if (sideTitleEl) sideTitleEl.textContent = `${cfg.brandName} ${cfg.kaomoji}`;
 
   const tasksTitleEl = document.getElementById('tasksTabTitle');
-  if (tasksTitleEl) tasksTitleEl.textContent = t(`${cfg.brandPrefix} Tasks ✿`, `Tareas para ${roleLabel} ✿`);
+  if (tasksTitleEl) tasksTitleEl.textContent = t(`${cfg.brandPrefix} Tasks ✿`, `Tareas para ${roleLabel} ✿`, `${roleLabel}のタスク ✿`, `Tarefas de ${roleLabel} ✿`, `Tâches de ${roleLabel} ✿`, ` ${roleLabel} 작업 ✿`);
 
   const ledgerNavLabel = document.getElementById('sideNavLedgerLabel');
-  if (ledgerNavLabel) ledgerNavLabel.textContent = t('Ledger', 'Historial');
+  if (ledgerNavLabel) ledgerNavLabel.textContent = t('Ledger', 'Historial', '履歴', 'Histórico', 'Historique', '기록');
 
   const ledgerTitleEl = document.getElementById('ledgerTabTitle');
-  if (ledgerTitleEl) ledgerTitleEl.textContent = t('Points Ledger', 'Historial de puntos');
+  if (ledgerTitleEl) ledgerTitleEl.textContent = t('Points Ledger', 'Historial de puntos', 'ポイント履歴', 'Histórico de pontos', 'Historique des points', '포인트 내역');
 
   const welcomeCreateTitle = document.getElementById('welcomeCreateTitle');
-  if (welcomeCreateTitle) welcomeCreateTitle.textContent = t('Create a New Space', 'Crear un espacio nuevo');
+  if (welcomeCreateTitle) welcomeCreateTitle.textContent = t('Create a New Space', 'Crear un espacio nuevo', '新しいスペースを作成', 'Criar um novo espaço', 'Créer un nouvel espace', '새 공간 만들기');
 
   const homeLogBtn = document.getElementById('homeLogCarrotsBtn');
-  if (homeLogBtn) homeLogBtn.innerHTML = `${iconSvg('points', 'w-4 h-4')} <span>${t('+ Log Points', '+ Registrar puntos')}</span>`;
+  if (homeLogBtn) homeLogBtn.innerHTML = `${iconSvg('points', 'w-4 h-4')} <span>${t('+ Log Points', '+ Registrar puntos', '+ ポイントを記録', '+ Registrar pontos', '+ Enregistrer des points', '+ 포인트 기록')}</span>`;
 
   const pointsModalTitle = document.getElementById('pointsModalTitle');
-  if (pointsModalTitle) pointsModalTitle.textContent = t(`Log ${cfg.brandName}`, `Registrar ${cfg.brandName}`);
+  if (pointsModalTitle) pointsModalTitle.textContent = t(`Log ${cfg.brandName}`, `Registrar ${cfg.brandName}`, `${cfg.brandName}を記録`, `Registrar ${cfg.brandName}`, `Enregistrer ${cfg.brandName}`, `${cfg.brandName} 기록`);
 
   const shopBalanceUnit = document.getElementById('shopBalanceUnit');
-  if (shopBalanceUnit) shopBalanceUnit.textContent = t('pts', 'puntos');
+  if (shopBalanceUnit) shopBalanceUnit.textContent = t('pts', 'puntos', 'ポイント', 'pts', 'pts', '포인트');
 
   const shopSubtitle = document.getElementById('shopTabSubtitle');
-  if (shopSubtitle) shopSubtitle.textContent = t(`Spend ${cfg.brandName} on treats`, `Canjeá ${cfg.brandName} por premios`);
+  if (shopSubtitle) shopSubtitle.textContent = t(`Spend ${cfg.brandName} on treats`, `Canjeá ${cfg.brandName} por premios`, `${cfg.brandName}をごほうびと交換`, `Troque ${cfg.brandName} por recompensas`, `Échangez vos ${cfg.brandName} contre des récompenses`, `${cfg.brandName}으로 보상을 교환하세요`);
 
   const rewardCostLabel = document.getElementById('rewardCostLabel');
-  if (rewardCostLabel) rewardCostLabel.textContent = t(`Cost (${cfg.brandName})`, `Costo (${cfg.brandName})`);
+  if (rewardCostLabel) rewardCostLabel.textContent = t(`Cost (${cfg.brandName})`, `Costo (${cfg.brandName})`, `必要な${cfg.brandName}`, `Custo (${cfg.brandName})`, `Coût (${cfg.brandName})`, `비용 (${cfg.brandName})`);
 
   const addTaskModalTitle = document.getElementById('addTaskModalTitle');
-  if (addTaskModalTitle) addTaskModalTitle.textContent = t(`New ${cfg.brandPrefix} Task`, `Nueva tarea para ${roleLabel}`);
+  if (addTaskModalTitle) addTaskModalTitle.textContent = t(`New ${cfg.brandPrefix} Task`, `Nueva tarea para ${roleLabel}`, `新しい${roleLabel}のタスク`, `Nova tarefa para ${roleLabel}`, `Nouvelle tâche pour ${roleLabel}`, `새 ${roleLabel} 작업`);
 
   const pinModalDesc = document.getElementById('pinModalDesc');
   if (pinModalDesc) {
     pinModalDesc.textContent = t(
       `Enter this space's 4-digit Owner PIN to switch to dark mode and manage tasks & ${cfg.brandName}.`,
-      `Ingresá el PIN de 4 dígitos del Dueño para activar el modo oscuro y administrar tareas y ${cfg.brandName}.`
+      `Ingresá el PIN de 4 dígitos del Dueño para activar el modo oscuro y administrar tareas y ${cfg.brandName}.`,
+      `このスペースの4桁のオーナーPINを入力して、ダークモードに切り替え、タスクと${cfg.brandName}を管理します。`,
+      `Digite o PIN de 4 dígitos do proprietário para ativar o modo escuro e gerenciar tarefas e ${cfg.brandName}.`,
+      `Saisissez le code PIN propriétaire à 4 chiffres de cet espace pour activer le mode sombre et gérer les tâches et ${cfg.brandName}.`,
+      `이 공간의 4자리 오너 PIN을 입력하면 다크 모드로 전환하고 작업과 ${cfg.brandName}을(를) 관리할 수 있습니다.`
     );
   }
 
@@ -1008,10 +1012,10 @@ function applyAnimalBranding() {
   }
 
   const welcomeNameLabel = document.getElementById('welcomeAnimalNameLabel');
-  if (welcomeNameLabel) welcomeNameLabel.textContent = t(`${loc.roleLabel} Name`, `Nombre de ${roleLabel}`);
+  if (welcomeNameLabel) welcomeNameLabel.textContent = t(`${loc.roleLabel} Name`, `Nombre de ${roleLabel}`, `${roleLabel}の名前`, `Nome de ${roleLabel}`, `Nom de ${roleLabel}`, `${roleLabel} 이름`);
 
   const settingsNameLabel = document.getElementById('settingsAnimalNameLabel');
-  if (settingsNameLabel) settingsNameLabel.textContent = t(`${loc.roleLabel} Name`, `Nombre de ${roleLabel}`);
+  if (settingsNameLabel) settingsNameLabel.textContent = t(`${loc.roleLabel} Name`, `Nombre de ${roleLabel}`, `${roleLabel}の名前`, `Nome de ${roleLabel}`, `Nom de ${roleLabel}`, `${roleLabel} 이름`);
 
   const joinInput = document.getElementById('welcomeJoinCodeInput');
   if (joinInput) joinInput.placeholder = cfg.codeExample;
@@ -1020,19 +1024,19 @@ function applyAnimalBranding() {
   if (nameInput) nameInput.placeholder = loc.defaultName;
 
   const settingsNameInput = document.getElementById('settingsUserNameInput');
-  if (settingsNameInput) settingsNameInput.placeholder = t(`e.g. ${loc.defaultName}`, `ej. ${loc.defaultName}`);
+  if (settingsNameInput) settingsNameInput.placeholder = t(`e.g. ${loc.defaultName}`, `ej. ${loc.defaultName}`, `例：${loc.defaultName}`, `ex.: ${loc.defaultName}`, `ex. : ${loc.defaultName}`, `예: ${loc.defaultName}`);
 
   const newTaskBtn = document.getElementById('submitNewTaskBtn');
-  if (newTaskBtn) newTaskBtn.textContent = t(`Add Task for ${loc.roleLabel} .✦ ݁˖`, `Agregar tarea para ${roleLabelLower} .✦ ݁˖`);
+  if (newTaskBtn) newTaskBtn.textContent = t(`Add Task for ${loc.roleLabel} .✦ ݁˖`, `Agregar tarea para ${roleLabelLower} .✦ ݁˖`, `${roleLabel}のタスクを追加 .✦ ݁˖`, `Adicionar tarefa para ${roleLabel} .✦ ݁˖`, `Ajouter une tâche pour ${roleLabel} .✦ ݁˖`, `${roleLabel} 작업 추가 .✦ ݁˖`);
 
   const scheduledDesc = document.getElementById('scheduledTimeDesc');
-  if (scheduledDesc) scheduledDesc.textContent = t(`Notifies ${roleLabelLower} at that clock time in their local time zone`, `Le avisa a ${roleLabelLower} a esa hora local`);
+  if (scheduledDesc) scheduledDesc.textContent = t(`Notifies ${roleLabelLower} at that clock time in their local time zone`, `Le avisa a ${roleLabelLower} a esa hora local`, `${roleLabel}に現地時間でその時刻に通知します`, `Notifica ${roleLabel} nesse horário, de acordo com o fuso local`, `Avertit ${roleLabel} à cette heure, selon son fuseau horaire local`, `${roleLabel}에게 현지 시간대 기준으로 해당 시각에 알립니다`);
 
   const proofDesc = document.getElementById('requireProofDesc');
-  if (proofDesc) proofDesc.textContent = t(`${loc.roleLabel} must attach photo or short video`, `${roleLabel} debe adjuntar una foto o video corto`);
+  if (proofDesc) proofDesc.textContent = t(`${loc.roleLabel} must attach photo or short video`, `${roleLabel} debe adjuntar una foto o video corto`, `${roleLabel}は写真または短い動画を添付してください`, `${roleLabel} precisa anexar uma foto ou um vídeo curto`, `${roleLabel} doit joindre une photo ou une courte vidéo`, `${roleLabel}은(는) 사진이나 짧은 동영상을 첨부해야 합니다`);
 
   const resetTitle = document.getElementById('resetModalTitle');
-  if (resetTitle) resetTitle.textContent = t(`Reset all ${cfg.brandName}?`, `¿Restablecer todos los ${cfg.brandName}?`);
+  if (resetTitle) resetTitle.textContent = t(`Reset all ${cfg.brandName}?`, `¿Restablecer todos los ${cfg.brandName}?`, `${cfg.brandName}をすべてリセットしますか？`, `Redefinir todos os ${cfg.brandName}?`, `Réinitialiser tous les ${cfg.brandName} ?`, `${cfg.brandName}을(를) 모두 초기화할까요?`);
 
   const resetEmoji = document.getElementById('resetModalEmoji');
   if (resetEmoji) resetEmoji.innerHTML = `${animalIconSvg(currentAnimal, 'w-10 h-10')} ${iconSvg('chat', 'w-7 h-7')}`;
@@ -1041,7 +1045,11 @@ function applyAnimalBranding() {
   if (pushHelp) {
     pushHelp.textContent = t(
       `Push alerts are sent to devices subscribed to this role, even when ${cfg.brandName} is closed. Enable system alerts above on every phone or browser you want to receive them on.`,
-      `Las alertas push se envían a los dispositivos suscritos a este rol, incluso con ${cfg.brandName} cerrado. Activá los avisos del sistema arriba en cada celular o navegador donde quieras recibirlas.`
+      `Las alertas push se envían a los dispositivos suscritos a este rol, incluso con ${cfg.brandName} cerrado. Activá los avisos del sistema arriba en cada celular o navegador donde quieras recibirlas.`,
+      `プッシュ通知は、${cfg.brandName}を閉じていても、この役割の通知を登録した端末に届きます。受け取りたい各スマートフォンやブラウザーで、上のシステム通知を有効にしてください。`,
+      `As notificações push são enviadas aos dispositivos inscritos neste perfil, mesmo quando o ${cfg.brandName} está fechado. Ative os alertas do sistema acima em cada celular ou navegador em que deseja recebê-las.`,
+      `Les notifications push sont envoyées aux appareils abonnés à ce rôle, même lorsque ${cfg.brandName} est fermé. Activez les notifications système ci-dessus sur chaque téléphone ou navigateur où vous souhaitez les recevoir.`,
+      `푸시 알림은 ${cfg.brandName}을(를) 닫아도 이 역할의 알림을 구독한 기기로 전송됩니다. 알림을 받을 각 휴대전화나 브라우저에서 위의 시스템 알림을 활성화하세요.`
     );
   }
 
@@ -1051,9 +1059,8 @@ function applyAnimalBranding() {
 }
 
 
-// =========================================================================
-// REGLAS, LÍMITES Y RACHA CON MILESTONES
-// =========================================================================
+// Reglas, limites y rachas con milestones
+
 const STREAK_MILESTONES = [
   { days: 3, reward: 30, badge: '🌱' },
   { days: 7, reward: 70, badge: '✨' },
@@ -1091,7 +1098,7 @@ function setRuleFilter(filter) {
 
 async function submitNewRule() {
   if (!isOwnerMode) {
-    showToast(t('Unlock Owner Mode first', 'Desbloqueá primero el Modo Dueño'));
+    showToast(t('Unlock Owner Mode first', 'Desbloqueá primero el Modo Dueño', '先にオーナーモードを解除してください', 'Desbloqueie o modo proprietário primeiro', 'Déverrouillez d’abord le mode propriétaire', '먼저 오너 모드를 잠금 해제하세요'));
     return;
   }
   const titleEl = document.getElementById('ruleTitleInput');
@@ -1344,15 +1351,15 @@ function updateNotifPermissionLabel() {
   const statusEl = document.getElementById('notifPermissionStatusText');
   if (!statusEl) return;
   if (!('Notification' in window)) {
-    statusEl.textContent = t('Alerts ready in-app', 'Alertas listas dentro de la app');
+    statusEl.textContent = t('Alerts ready in-app', 'Alertas listas dentro de la app', 'アプリ内通知を利用できます', 'Alertas disponíveis no app', 'Alertes disponibles dans l’application', '앱 내 알림을 사용할 수 있습니다');
     return;
   }
   if (Notification.permission === 'granted') {
-    statusEl.textContent = t('System alerts enabled', 'Alertas del sistema activadas');
+    statusEl.textContent = t('System alerts enabled', 'Alertas del sistema activadas', 'システム通知が有効です', 'Alertas do sistema ativados', 'Notifications système activées', '시스템 알림이 활성화되었습니다');
   } else if (Notification.permission === 'denied') {
-    statusEl.textContent = t('Blocked in browser settings', 'Bloqueadas en el navegador');
+    statusEl.textContent = t('Blocked in browser settings', 'Bloqueadas en el navegador', 'ブラウザーの設定でブロックされています', 'Bloqueadas nas configurações do navegador', 'Bloquées dans les paramètres du navigateur', '브라우저 설정에서 차단됨');
   } else {
-    statusEl.textContent = t('Tap Enable Alerts for push & sound', 'Tocá Activar avisos para push y sonido');
+    statusEl.textContent = t('Tap Enable Alerts for push & sound', 'Tocá Activar avisos para push y sonido', 'プッシュ通知とサウンドを有効にするには「通知を有効化」をタップしてください', 'Toque em Ativar alertas para receber notificações push e sons', 'Touchez Activer les alertes pour les notifications push et le son', '푸시 및 소리 알림을 받으려면 알림 활성화를 누르세요');
   }
 }
 
@@ -1449,20 +1456,21 @@ function renderPushNotificationSettings() {
   const titleEl = document.getElementById('pushNotifCardTitle');
   if (!titleEl) return;
 
-  titleEl.textContent = t(`Push Notifications (${roleLabel})`, `Notificaciones push (${roleLabel})`);
+  titleEl.textContent = t(`Push Notifications (${roleLabel})`, `Notificaciones push (${roleLabel})`, `${roleLabel}のプッシュ通知`, `Notificações push (${roleLabel})`, `Notifications push (${roleLabel})`, `푸시 알림 (${roleLabel})`);
   document.getElementById('pushNotifCardSubtitle').textContent = prefs.enabled
-    ? t('Push alerts enabled for this role on subscribed devices', 'Alertas push activadas para este rol en dispositivos suscritos')
-    : t('Off — enable to receive push alerts on this role', 'Desactivado — activalo para recibir alertas push en este rol');
+    ? t('Push alerts enabled for this role on subscribed devices', 'Alertas push activadas para este rol en dispositivos suscritos', '登録済みの端末でこの役割のプッシュ通知が有効です', 'Alertas push ativados para este perfil nos dispositivos inscritos', 'Notifications push activées pour ce rôle sur les appareils abonnés', '이 역할의 푸시 알림이 구독된 기기에서 활성화되었습니다')
+    : t('Off — enable to receive push alerts on this role', 'Desactivado — activalo para recibir alertas push en este rol', 'オフ — この役割の通知を受け取るには有効にしてください', 'Desativadas — ative para receber alertas push neste perfil', 'Désactivées — activez-les pour recevoir les notifications de ce rôle', '꺼짐 — 이 역할의 알림을 받으려면 활성화하세요');
 
   setSwitchUi('pushNotifToggleBtn', 'pushNotifToggleKnob', 'themed-toggle-on', Boolean(prefs.enabled));
+  document.getElementById('pushNotifToggleBtn').setAttribute('aria-label', t('Enable push notifications', 'Activar notificaciones push', 'プッシュ通知を有効にする', 'Ativar notificações push', 'Activer les notifications push', '푸시 알림 활성화'));
   document.getElementById('pushPrefTasks').checked = prefs.tasks !== false;
   document.getElementById('pushPrefAddedTasks').checked = prefs.addedTasks !== false;
   document.getElementById('pushPrefPoints').checked = prefs.points !== false;
   document.getElementById('pushPrefRedeems').checked = prefs.redeems !== false;
   document.getElementById('pushPrefChat').checked = prefs.chat !== false;
   document.getElementById('pushPrefTasksLabel').textContent = isOwnerMode
-    ? t(`Tasks completed by ${getAnimalRoleLabel(currentAnimal)}`, `Tareas completadas por ${getAnimalRoleLabel(currentAnimal)}`)
-    : t('Tasks approved / rejected', 'Tareas aprobadas o rechazadas');
+    ? t(`Tasks completed by ${getAnimalRoleLabel(currentAnimal)}`, `Tareas completadas por ${getAnimalRoleLabel(currentAnimal)}`, `${getAnimalRoleLabel(currentAnimal)}が完了したタスク`, `Tarefas concluídas por ${getAnimalRoleLabel(currentAnimal)}`, `Tâches terminées par ${getAnimalRoleLabel(currentAnimal)}`, `${getAnimalRoleLabel(currentAnimal)}가 완료한 작업`)
+    : t('Tasks approved / rejected', 'Tareas aprobadas o rechazadas', '承認または却下されたタスク', 'Tarefas aprovadas ou recusadas', 'Tâches approuvées ou refusées', '승인 또는 거부된 작업');
 }
 
 async function toggleRolePushNotifications() {
@@ -1479,8 +1487,8 @@ async function toggleRolePushNotifications() {
   }
 
   showToast(nextEnabled
-    ? t('Push alerts enabled for this role', 'Alertas push activadas para este rol')
-    : t('Push alerts paused for this role', 'Alertas push pausadas para este rol'));
+    ? t('Push alerts enabled for this role', 'Alertas push activadas para este rol', 'この役割のプッシュ通知を有効にしました', 'Alertas push ativados para este perfil', 'Notifications push activées pour ce rôle', '이 역할의 푸시 알림이 활성화되었습니다')
+    : t('Push alerts paused for this role', 'Alertas push pausadas para este rol', 'この役割のプッシュ通知を一時停止しました', 'Alertas push pausados para este perfil', 'Notifications push suspendues pour ce rôle', '이 역할의 푸시 알림이 일시 중지되었습니다'));
 }
 
 async function saveRolePushPreferences(silent = false) {
@@ -1495,7 +1503,7 @@ async function saveRolePushPreferences(silent = false) {
     chat: document.getElementById('pushPrefChat').checked
   };
   await saveState();
-  if (!silent) showToast(t('Push preferences saved 🔔', 'Preferencias push guardadas 🔔'));
+  if (!silent) showToast(t('Push preferences saved 🔔', 'Preferencias push guardadas 🔔', '通知設定を保存しました 🔔', 'Preferências de notificações push salvas 🔔', 'Préférences de notification enregistrées 🔔', '푸시 알림 설정이 저장되었습니다 🔔'));
 }
 
 function pushEndpointUrl(path) {
@@ -1684,7 +1692,7 @@ function detectAndAlertNewIncomingNotifications() {
 async function requestSystemNotificationPermission() {
   const cfg = getAnimalConfig(currentAnimal);
   if (!('Notification' in window)) {
-    showToast(t('This browser does not support system notifications.', 'Este navegador no soporta notificaciones del sistema.'));
+    showToast(t('This browser does not support system notifications.', 'Este navegador no soporta notificaciones del sistema.', 'このブラウザーはシステム通知に対応していません。', 'Este navegador não oferece suporte a notificações do sistema.', 'Ce navigateur ne prend pas en charge les notifications système.', '이 브라우저는 시스템 알림을 지원하지 않습니다.'));
     updateNotifPermissionLabel();
     return;
   }
@@ -1694,7 +1702,7 @@ async function requestSystemNotificationPermission() {
       : await Notification.requestPermission();
     updateNotifPermissionLabel();
     if (permission !== 'granted') {
-      showToast(t('Allow notifications in your browser settings to receive push alerts.', 'Permití las notificaciones en tu navegador para recibir alertas push.'));
+      showToast(t('Allow notifications in your browser settings to receive push alerts.', 'Permití las notificaciones en tu navegador para recibir alertas push.', 'プッシュ通知を受け取るには、ブラウザーの設定で通知を許可してください。', 'Permita notificações nas configurações do navegador para receber alertas push.', 'Autorisez les notifications dans les paramètres du navigateur pour recevoir les notifications push.', '푸시 알림을 받으려면 브라우저 설정에서 알림을 허용하세요.'));
       return;
     }
 
@@ -1707,13 +1715,13 @@ async function requestSystemNotificationPermission() {
 
     await subscribeCurrentDeviceToPush();
     await triggerDeviceNotification(
-      t(`${cfg.brandName} Push Ready`, `Alertas push de ${cfg.brandName} listas`),
-      t(`This device is subscribed to ${cfg.brandName} push alerts.`, `Este dispositivo está suscrito a las alertas push de ${cfg.brandName}.`)
+      t(`${cfg.brandName} Push Ready`, `Alertas push de ${cfg.brandName} listas`, `${cfg.brandName}のプッシュ通知を受信できます`, `Alertas push do ${cfg.brandName} prontas`, `Notifications push ${cfg.brandName} prêtes`, `${cfg.brandName} 푸시 알림 준비 완료`),
+      t(`This device is subscribed to ${cfg.brandName} push alerts.`, `Este dispositivo está suscrito a las alertas push de ${cfg.brandName}.`, `このデバイスは${cfg.brandName}のプッシュ通知を受け取る設定になりました。`, `Este dispositivo está inscrito para receber alertas push do ${cfg.brandName}.`, `Cet appareil est abonné aux notifications push de ${cfg.brandName}.`, `이 기기에서 ${cfg.brandName} 푸시 알림을 구독했습니다.`)
     );
-    showToast(t('This device is subscribed to push alerts! 🔔✨', '¡Este dispositivo quedó suscrito a las alertas push! 🔔✨'));
+    showToast(t('This device is subscribed to push alerts! 🔔✨', '¡Este dispositivo quedó suscrito a las alertas push! 🔔✨', 'このデバイスでプッシュ通知を受け取る設定が完了しました！ 🔔✨', 'Este dispositivo foi inscrito para receber alertas push! 🔔✨', 'Cet appareil est maintenant abonné aux notifications push ! 🔔✨', '이 기기에서 푸시 알림을 구독했습니다! 🔔✨'));
   } catch (err) {
     console.warn('Fallo al activar push:', err);
-    showToast(err.message || t('Could not enable push alerts ⚠️', 'No se pudieron activar las alertas push ⚠️'));
+    showToast(err.message || t('Could not enable push alerts ⚠️', 'No se pudieron activar las alertas push ⚠️', 'プッシュ通知を有効にできませんでした ⚠️', 'Não foi possível ativar os alertas push ⚠️', 'Impossible d’activer les notifications push ⚠️', '푸시 알림을 활성화하지 못했습니다 ⚠️'));
   }
 }
 
@@ -1728,8 +1736,8 @@ function renderAlertsModalList() {
   const roleTarget = getCurrentPushRole();
   const roleLabel = getAnimalRoleLabel(currentAnimal);
   document.getElementById('alertsRoleSubtitle').textContent = isOwnerMode
-    ? t(`Showing notifications for ${getDisplayPartnerName()} (Owner)`, `Mostrando notificaciones de ${getDisplayPartnerName()} (Dueño)`)
-    : t(`Showing notifications for ${getDisplayUserName()} (${roleLabel})`, `Mostrando notificaciones de ${getDisplayUserName()} (${roleLabel})`);
+    ? t(`Showing notifications for ${getDisplayPartnerName()} (Owner)`, `Mostrando notificaciones de ${getDisplayPartnerName()} (Dueño)`, `${getDisplayPartnerName()}さん（オーナー）の通知`, `Notificações de ${getDisplayPartnerName()} (proprietário)`, `Notifications de ${getDisplayPartnerName()} (propriétaire)`, `${getDisplayPartnerName()} (오너)의 알림`)
+    : t(`Showing notifications for ${getDisplayUserName()} (${roleLabel})`, `Mostrando notificaciones de ${getDisplayUserName()} (${roleLabel})`, `${getDisplayUserName()}さん（${roleLabel}）の通知`, `Notificações de ${getDisplayUserName()} (${roleLabel})`, `Notifications de ${getDisplayUserName()} (${roleLabel})`, `${getDisplayUserName()} (${roleLabel})의 알림`);
 
   const list = (state.notifications || []).filter(n => normalizePushTargetRole(n.target) === roleTarget);
   const container = document.getElementById('alertsListContainer');
@@ -1738,10 +1746,10 @@ function renderAlertsModalList() {
     container.innerHTML = `
       <div class="surface-soft rounded-2xl p-5 text-center space-y-1">
         <div class="flex justify-center">${notificationIconSvg('bell', 'w-7 h-7')}</div>
-        <div class="text-xs font-bold">${t('No notifications yet', 'Todavía no hay notificaciones')}</div>
+        <div class="text-xs font-bold">${t('No notifications yet', 'Todavía no hay notificaciones', '通知はまだありません', 'Ainda não há notificações', 'Aucune notification pour le moment', '아직 알림이 없습니다')}</div>
         <div class="text-[11px] opacity-70">${isOwnerMode
-          ? t(`You'll be notified when ${escapeHtml(getDisplayUserName())} completes tasks or redeems rewards.`, `Te vamos a avisar cuando ${escapeHtml(getDisplayUserName())} complete tareas o canjee premios.`)
-          : t(`You'll be notified when ${escapeHtml(getDisplayPartnerName())} adds tasks, updates points, or when scheduled task times arrive.`, `Te vamos a avisar cuando ${escapeHtml(getDisplayPartnerName())} agregue tareas, actualice puntos o llegue la hora programada de una tarea.`)
+          ? t(`You'll be notified when ${escapeHtml(getDisplayUserName())} completes tasks or redeems rewards.`, `Te vamos a avisar cuando ${escapeHtml(getDisplayUserName())} complete tareas o canjee premios.`, `${escapeHtml(getDisplayUserName())}さんがタスクを完了したり、ごほうびを交換したりすると通知します。`, `Você receberá uma notificação quando ${escapeHtml(getDisplayUserName())} concluir tarefas ou resgatar recompensas.`, `Vous serez averti lorsque ${escapeHtml(getDisplayUserName())} terminera des tâches ou échangera des récompenses.`, `${escapeHtml(getDisplayUserName())}님이 작업을 완료하거나 보상을 교환하면 알려드립니다.`)
+          : t(`You'll be notified when ${escapeHtml(getDisplayPartnerName())} adds tasks, updates points, or when scheduled task times arrive.`, `Te vamos a avisar cuando ${escapeHtml(getDisplayPartnerName())} agregue tareas, actualice puntos o llegue la hora programada de una tarea.`, `${escapeHtml(getDisplayPartnerName())}さんがタスクを追加したり、ポイントを更新したり、予定時刻になったりすると通知します。`, `Você receberá uma notificação quando ${escapeHtml(getDisplayPartnerName())} adicionar tarefas, atualizar pontos ou quando chegar o horário de uma tarefa.`, `Vous serez averti lorsque ${escapeHtml(getDisplayPartnerName())} ajoutera des tâches, modifiera les points ou à l’heure prévue d’une tâche.`, `${escapeHtml(getDisplayPartnerName())}님이 작업을 추가하거나 포인트를 변경할 때, 또는 작업 예정 시간이 되면 알려드립니다.`)
         }</div>
       </div>`;
     return;
@@ -1770,7 +1778,7 @@ async function clearAlertsForCurrentRole() {
   state.notifications = (state.notifications || []).filter(n => normalizePushTargetRole(n.target) !== roleTarget);
   await saveState();
   renderAlertsModalList();
-  showToast(t('Notifications cleared 🧹', 'Notificaciones borradas 🧹'));
+  showToast(t('Notifications cleared 🧹', 'Notificaciones borradas 🧹', '通知を消去しました 🧹', 'Notificações apagadas 🧹', 'Notifications effacées 🧹', '알림을 삭제했습니다 🧹'));
 }
 
 function getLocalDateKey() {
@@ -1927,7 +1935,7 @@ async function initApp() {
   const params = new URLSearchParams(window.location.search);
   const targetRoom = normalizeRoomCode(params.get('room')) || normalizeRoomCode(localStorage.getItem('bunnyPoints_activeRoomCode'));
 
-  if (targetRoom) {
+  if (targetRoom && params.get('welcome') !== '1') {
     await connectToRoom(targetRoom, getSavedRoleForRoom(targetRoom) === 'owner');
   } else {
     showWelcomeOverlay();
@@ -1937,6 +1945,8 @@ async function initApp() {
 function setLanguage(language) {
   currentLanguage = SUPPORTED_LANGUAGES.includes(language) ? language : 'en';
   try { localStorage.setItem('bunnyPoints_language', currentLanguage); } catch (e) {}
+  const discreetToggle = document.getElementById('discreetMoonToggleBtn');
+  if (discreetToggle) discreetToggle.setAttribute('aria-label', t('Toggle discreet Moon Phase icon and name', 'Alternar ícono y nombre discretos de Moon Phase', 'Moon Phaseの控えめなアイコンと名前を切り替え', 'Alternar ícone e nome discretos do Moon Phase', 'Basculer l’icône et le nom discrets Moon Phase', 'Moon Phase 아이콘과 이름 숨기기 전환'));
   const welcome = document.getElementById('welcomeLanguageSelect');
   const settings = document.getElementById('settingsLanguageSelect');
   if (welcome) welcome.value = currentLanguage;
@@ -1954,6 +1964,10 @@ function setLanguage(language) {
 
 function showWelcomeOverlay() {
   setLanguage(currentLanguage);
+  const params = new URLSearchParams(window.location.search);
+  const roomCode = normalizeRoomCode(params.get('room')) || normalizeRoomCode(localStorage.getItem('bunnyPoints_activeRoomCode'));
+  const joinCodeInput = document.getElementById('welcomeJoinCodeInput');
+  if (roomCode && joinCodeInput) joinCodeInput.value = roomCode;
   document.getElementById('welcomeOverlay').classList.remove('hidden');
   document.getElementById('mainAppContainer').classList.add('hidden');
   document.getElementById('bottomNavBar').classList.add('hidden');
@@ -2112,6 +2126,7 @@ async function connectToRoom(roomCode, startAsOwner = false) {
   try {
     const nextUrl = new URL(window.location.href);
     nextUrl.searchParams.set('room', roomCode);
+    nextUrl.searchParams.delete('welcome');
     window.history.replaceState({}, '', nextUrl.toString());
   } catch (e) {}
 
@@ -2238,9 +2253,9 @@ function leaveSpaceToWelcome() {
   applyAnimalBranding();
   applyEffectiveTheme();
   try {
-    localStorage.removeItem('bunnyPoints_activeRoomCode');
     const nextUrl = new URL(window.location.href);
-    nextUrl.searchParams.delete('room');
+    if (activeRoomCode) nextUrl.searchParams.set('room', activeRoomCode);
+    nextUrl.searchParams.set('welcome', '1');
     window.history.replaceState({}, '', nextUrl.toString());
   } catch (e) {}
   showWelcomeOverlay();
@@ -2254,7 +2269,7 @@ function handleRoleToggle() {
     applyEffectiveTheme();
     renderAll();
     syncPushSubscriptionSilently();
-    showToast(t(`Switched back to ${getDisplayUserName()}'s ${getAnimalRoleLabel(currentAnimal)} Mode`, `Volviste al modo ${getAnimalRoleLabel(currentAnimal)} de ${getDisplayUserName()}`));
+    showToast(t(`Switched back to ${getDisplayUserName()}'s ${getAnimalRoleLabel(currentAnimal)} Mode`, `Volviste al modo ${getAnimalRoleLabel(currentAnimal)} de ${getDisplayUserName()}`, `${getDisplayUserName()}さんの${getAnimalRoleLabel(currentAnimal)}モードに戻りました`, `Você voltou ao modo ${getAnimalRoleLabel(currentAnimal)} de ${getDisplayUserName()}`, `Retour au mode ${getAnimalRoleLabel(currentAnimal)} de ${getDisplayUserName()}`, `${getDisplayUserName()}님의 ${getAnimalRoleLabel(currentAnimal)} 모드로 돌아왔습니다`));
   } else {
     document.getElementById('pinUnlockInput').value = '';
     document.getElementById('pinModal').classList.remove('hidden');
@@ -2278,9 +2293,9 @@ function submitOwnerPin() {
     applyEffectiveTheme();
     renderAll();
     syncPushSubscriptionSilently();
-    showToast(t(`Hello, ${getDisplayPartnerName()}! Owner Mode unlocked 👑`, `¡Hola, ${getDisplayPartnerName()}! Modo Dueño desbloqueado 👑`));
+    showToast(t(`Hello, ${getDisplayPartnerName()}! Owner Mode unlocked 👑`, `¡Hola, ${getDisplayPartnerName()}! Modo Dueño desbloqueado 👑`, `${getDisplayPartnerName()}さん、オーナーモードを解除しました 👑`, `Olá, ${getDisplayPartnerName()}! Modo proprietário desbloqueado 👑`, `Bonjour ${getDisplayPartnerName()} ! Mode propriétaire déverrouillé 👑`, `${getDisplayPartnerName()}님, 오너 모드가 해제되었습니다 👑`));
   } else {
-    showToast(t('Incorrect 4-digit PIN 🔐', 'PIN de 4 dígitos incorrecto 🔐'));
+    showToast(t('Incorrect 4-digit PIN 🔐', 'PIN de 4 dígitos incorrecto 🔐', '4桁のPINが違います 🔐', 'PIN de 4 dígitos incorreto 🔐', 'Code PIN à 4 chiffres incorrect 🔐', '4자리 PIN이 올바르지 않습니다 🔐'));
   }
 }
 
@@ -2291,7 +2306,11 @@ function setThemePalette(palette) {
     const cfg = getAnimalConfig(currentAnimal);
     showToast(t(
       `That theme is locked to another animal — using ${cfg.brandName}'s theme`,
-      `Ese tema está bloqueado para otro animal — usando el tema de ${cfg.brandName}`
+      `Ese tema está bloqueado para otro animal — usando el tema de ${cfg.brandName}`,
+      `そのテーマは別の動物用です。${cfg.brandName}のテーマを使用します`,
+      `Esse tema é exclusivo de outro animal — usando o tema de ${cfg.brandName}`,
+      `Ce thème est réservé à un autre animal — utilisation du thème ${cfg.brandName}`,
+      `이 테마는 다른 동물 전용입니다. ${cfg.brandName} 테마를 사용합니다`
     ));
     currentPalette = ANIMAL_SIGNATURE_PALETTES[normalizeAnimalKey(currentAnimal)];
   } else {
@@ -2325,7 +2344,9 @@ function applyEffectiveTheme() {
 function toggleTheme() {
   manualThemeOverride = getEffectiveMode() === 'light' ? 'dark' : 'light';
   applyEffectiveTheme();
-  showToast(manualThemeOverride === 'dark' ? t('Night mode', 'Modo noche') : t('Day mode', 'Modo día'));
+  showToast(manualThemeOverride === 'dark'
+    ? t('Night mode', 'Modo noche', 'ナイトモード', 'Modo noturno', 'Mode nuit', '야간 모드')
+    : t('Day mode', 'Modo día', 'デイモード', 'Modo diurno', 'Mode jour', '주간 모드'));
 }
 
 function handleGreetingClick() {
@@ -3534,7 +3555,7 @@ async function saveLocalTimeProfile() {
   const prefix = isOwnerMode ? 'owner' : 'bunny';
   state[`${prefix}Timezone`] = document.getElementById('profileTimezoneInput').value;
   await saveState();
-  showToast(t('Local time settings saved 🌍', 'Configuración de hora local guardada 🌍'));
+  showToast(t('Local time settings saved 🌍', 'Configuración de hora local guardada 🌍', '現地時間の設定を保存しました 🌍', 'Configurações de horário local salvas 🌍', 'Paramètres de l’heure locale enregistrés 🌍', '현지 시간 설정이 저장되었습니다 🌍'));
 }
 
 async function saveSettingsFromTab() {
@@ -3544,7 +3565,7 @@ async function saveSettingsFromTab() {
   }
   const nextPin = document.getElementById('settingsOwnerPinInput').value.trim();
   if (!/^\d{4}$/.test(nextPin)) {
-    showToast(t('Owner PIN must be 4 digits 🔐', 'El PIN del Dueño debe tener 4 dígitos 🔐'));
+    showToast(t('Owner PIN must be 4 digits 🔐', 'El PIN del Dueño debe tener 4 dígitos 🔐', 'オーナーPINは4桁で入力してください 🔐', 'O PIN do proprietário deve ter 4 dígitos 🔐', 'Le code PIN propriétaire doit comporter 4 chiffres 🔐', '오너 PIN은 4자리여야 합니다 🔐'));
     return;
   }
 
@@ -3554,14 +3575,14 @@ async function saveSettingsFromTab() {
   state.ownerPin = nextPin;
   state.animalType = currentAnimal;
   await saveState();
-  showToast(t('Space settings saved! ✨', '¡Configuración guardada! ✨'));
+  showToast(t('Space settings saved! ✨', '¡Configuración guardada! ✨', 'スペースの設定を保存しました ✨', 'Configurações do espaço salvas! ✨', 'Paramètres de l’espace enregistrés ! ✨', '공간 설정이 저장되었습니다! ✨'));
 }
 
 async function clearHistory() {
   if (!isOwnerMode) return;
   state.activity = [];
   await saveState();
-  showToast(t('Activity ledger cleared 🧹', 'Historial borrado 🧹'));
+  showToast(t('Activity ledger cleared 🧹', 'Historial borrado 🧹', '履歴を消去しました 🧹', 'Histórico de atividades apagado 🧹', 'Historique des activités effacé 🧹', '활동 내역을 삭제했습니다 🧹'));
 }
 
 function openConfirmResetModal() {
@@ -3802,8 +3823,8 @@ function renderPresenceAndChat() {
   const removeAvatarBtn = document.getElementById('removeAvatarBtn');
   if (settingsImg && settingsFallback) {
     document.getElementById('settingsAvatarTitle').textContent = isOwnerMode
-      ? t(`${getDisplayPartnerName()}'s Photo (Owner)`, `Foto de ${getDisplayPartnerName()} (Dueño)`)
-      : t(`${getDisplayUserName()}'s Photo (${getAnimalRoleLabel(currentAnimal)})`, `Foto de ${getDisplayUserName()} (${getAnimalRoleLabel(currentAnimal)})`);
+      ? t(`${getDisplayPartnerName()}'s Photo (Owner)`, `Foto de ${getDisplayPartnerName()} (Dueño)`, `${getDisplayPartnerName()}の写真（オーナー）`, `Foto de ${getDisplayPartnerName()} (proprietário)`, `Photo de ${getDisplayPartnerName()} (propriétaire)`, `${getDisplayPartnerName()}님의 사진 (오너)`)
+      : t(`${getDisplayUserName()}'s Photo (${getAnimalRoleLabel(currentAnimal)})`, `Foto de ${getDisplayUserName()} (${getAnimalRoleLabel(currentAnimal)})`, `${getDisplayUserName()}の写真（${getAnimalRoleLabel(currentAnimal)}）`, `Foto de ${getDisplayUserName()} (${getAnimalRoleLabel(currentAnimal)})`, `Photo de ${getDisplayUserName()} (${getAnimalRoleLabel(currentAnimal)})`, `${getDisplayUserName()}님의 사진 (${getAnimalRoleLabel(currentAnimal)})`);
     settingsFallback.innerHTML = isOwnerMode ? iconSvg('crown', 'w-6 h-6') : animalIconSvg(currentAnimal, 'w-6 h-6');
     if (myAvatar) {
       settingsImg.src = myAvatar;
@@ -4099,7 +4120,9 @@ function renderAll() {
   const cfg = getAnimalConfig(currentAnimal);
   const roleLabel = getAnimalRoleLabel(currentAnimal);
   const activeName = isOwnerMode ? getDisplayPartnerName() : getDisplayUserName();
-  const greetingHtml = `${t('Hi', 'Hola')}, <span class="themed-highlight-text">${escapeHtml(activeName)}</span>`;
+  const greetingHtml = currentLanguage === 'ja'
+    ? `こんにちは、<span class="themed-highlight-text">${escapeHtml(activeName)}</span>さん`
+    : `${t('Hi', 'Hola', 'こんにちは', 'Olá', 'Bonjour', '안녕하세요')}, <span class="themed-highlight-text">${escapeHtml(activeName)}</span>`;
   document.getElementById('greetingContainer').innerHTML = greetingHtml;
   const desktopGreeting = document.getElementById('desktopGreetingContainer');
   if (desktopGreeting) desktopGreeting.innerHTML = greetingHtml;
@@ -4115,11 +4138,11 @@ function renderAll() {
   if (isCloudReady) {
     syncDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#5EB589] border-2 border-white';
     if (sideSyncDot) sideSyncDot.className = 'w-2 h-2 rounded-full bg-[#5EB589]';
-    syncBadge.innerHTML = `${iconSvg('cloud', 'w-3.5 h-3.5 mr-1')}<span>${t('Live Cloud Sync', 'Sincronización en vivo')}</span>`;
+    syncBadge.innerHTML = `${iconSvg('cloud', 'w-3.5 h-3.5 mr-1')}<span>${t('Live Cloud Sync', 'Sincronización en vivo', 'クラウド同期中', 'Sincronização em tempo real', 'Synchronisation cloud en direct', '실시간 클라우드 동기화')}</span>`;
   } else {
     syncDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#FFACC7] border-2 border-white';
     if (sideSyncDot) sideSyncDot.className = 'w-2 h-2 rounded-full bg-[#FFACC7]';
-    syncBadge.innerHTML = `${iconSvg('phone', 'w-3.5 h-3.5 mr-1')}<span>${t('Local Backup Mode', 'Copia local')}</span>`;
+    syncBadge.innerHTML = `${iconSvg('phone', 'w-3.5 h-3.5 mr-1')}<span>${t('Local Backup Mode', 'Copia local', 'ローカルバックアップモード', 'Modo de backup local', 'Sauvegarde locale', '로컬 백업 모드')}</span>`;
   }
 
   const roleTarget = getCurrentPushRole();
@@ -4136,8 +4159,8 @@ function renderAll() {
     document.getElementById('liveAlertBannerTitle').textContent = latest.title;
     document.getElementById('liveAlertBannerSub').textContent = latest.body;
     document.getElementById('liveAlertUnreadPill').textContent = unreadAlerts.length > 1
-      ? t(`${unreadAlerts.length} New`, `${unreadAlerts.length} nuevas`)
-      : t('New', 'Nueva');
+      ? t(`${unreadAlerts.length} New`, `${unreadAlerts.length} nuevas`, `${unreadAlerts.length}件の新着`, `${unreadAlerts.length} novas`, `${unreadAlerts.length} nouvelles`, `${unreadAlerts.length}개 새 알림`)
+      : t('New', 'Nueva', '新着', 'Nova', 'Nouveau', '새 알림');
     liveBanner.classList.remove('hidden');
   } else {
     alertDot.classList.add('hidden');
@@ -4146,13 +4169,13 @@ function renderAll() {
 
   document.getElementById('headerRoleEmoji').innerHTML = isOwnerMode ? iconSvg('crown', 'w-4 h-4') : animalIconSvg(currentAnimal, 'w-4 h-4');
   document.getElementById('headerRoleText').textContent = isOwnerMode
-    ? t('Owner Mode', 'Modo Dueño')
-    : t(`${roleLabel} Mode`, `Modo ${roleLabel}`);
+    ? t('Owner Mode', 'Modo Dueño', 'オーナーモード', 'Modo proprietário', 'Mode propriétaire', '오너 모드')
+    : t(`${roleLabel} Mode`, `Modo ${roleLabel}`, `${roleLabel}モード`, `Modo ${roleLabel}`, `Mode ${roleLabel}`, `${roleLabel} 모드`);
   document.getElementById('headerLockIcon').innerHTML = iconSvg(isOwnerMode ? 'unlock' : 'lock', 'w-3.5 h-3.5');
 
   const balanceLabel = isOwnerMode
-    ? t(`${getDisplayUserName()}'s ${cfg.brandName}`, `${cfg.brandName} de ${getDisplayUserName()}`)
-    : t(`Your ${cfg.brandName}`, `Tus ${cfg.brandName}`);
+    ? t(`${getDisplayUserName()}'s ${cfg.brandName}`, `${cfg.brandName} de ${getDisplayUserName()}`, `${getDisplayUserName()}の${cfg.brandName}`, `${cfg.brandName} de ${getDisplayUserName()}`, `${cfg.brandName} de ${getDisplayUserName()}`, `${getDisplayUserName()}님의 ${cfg.brandName}`)
+    : t(`Your ${cfg.brandName}`, `Tus ${cfg.brandName}`, `あなたの${cfg.brandName}`, `Seus ${cfg.brandName}`, `Vos ${cfg.brandName}`, `내 ${cfg.brandName}`);
   document.getElementById('heroBalanceLabel').innerHTML = `${iconSvg('points', 'w-4 h-4 shrink-0')}<span>${escapeHtml(balanceLabel)}</span>`;
   document.getElementById('pointsBalanceDisplay').textContent = state.points;
   document.getElementById('shopBalanceDisplay').textContent = state.points;
@@ -4191,15 +4214,19 @@ function renderAll() {
   }
 
   const settingsRoleLabel = isOwnerMode
-    ? t(`Owner Mode Active (${getDisplayPartnerName()})`, `Modo Dueño activo (${getDisplayPartnerName()})`)
-    : t(`${roleLabel} Mode Active (${getDisplayUserName()})`, `Modo ${roleLabel} activo (${getDisplayUserName()})`);
+    ? t(`Owner Mode Active (${getDisplayPartnerName()})`, `Modo Dueño activo (${getDisplayPartnerName()})`, `オーナーモード中（${getDisplayPartnerName()}）`, `Modo proprietário ativo (${getDisplayPartnerName()})`, `Mode propriétaire actif (${getDisplayPartnerName()})`, `오너 모드 활성화 (${getDisplayPartnerName()})`)
+    : t(`${roleLabel} Mode Active (${getDisplayUserName()})`, `Modo ${roleLabel} activo (${getDisplayUserName()})`, `${roleLabel}モード中（${getDisplayUserName()}）`, `Modo ${roleLabel} ativo (${getDisplayUserName()})`, `Mode ${roleLabel} actif (${getDisplayUserName()})`, `${roleLabel} 모드 활성화 (${getDisplayUserName()})`);
   document.getElementById('settingsRoleTitle').innerHTML = `${isOwnerMode ? iconSvg('crown', 'w-4 h-4 shrink-0') : animalIconSvg(currentAnimal, 'w-4 h-4 shrink-0')}<span>${escapeHtml(settingsRoleLabel)}</span>`;
   document.getElementById('settingsRoleSubtitle').textContent = isOwnerMode
-    ? t(`Switch back to ${getDisplayUserName()}'s ${roleLabel} view`, `Volver a la vista ${roleLabel} de ${getDisplayUserName()}`)
-    : t('Unlock Owner Mode with your 4-digit PIN', 'Desbloqueá el Modo Dueño con tu PIN de 4 dígitos');
+    ? t(`Switch back to ${getDisplayUserName()}'s ${roleLabel} view`, `Volver a la vista ${roleLabel} de ${getDisplayUserName()}`, `${getDisplayUserName()}さんの${roleLabel}画面に戻る`, `Voltar para a tela de ${roleLabel} de ${getDisplayUserName()}`, `Revenir à la vue ${roleLabel} de ${getDisplayUserName()}`, `${getDisplayUserName()}님의 ${roleLabel} 화면으로 돌아가기`)
+    : t('Unlock Owner Mode with your 4-digit PIN', 'Desbloqueá el Modo Dueño con tu PIN de 4 dígitos', '4桁のPINでオーナーモードを解除', 'Desbloqueie o modo proprietário com seu PIN de 4 dígitos', 'Déverrouillez le mode propriétaire avec votre code PIN à 4 chiffres', '4자리 PIN으로 오너 모드 잠금 해제');
   document.getElementById('settingsRoleToggleBtn').textContent = isOwnerMode
-    ? t(`Switch to ${roleLabel}`, `Cambiar a ${roleLabel}`)
-    : t('Unlock Owner', 'Desbloquear Dueño');
+    ? t(`Switch to ${roleLabel}`, `Cambiar a ${roleLabel}`, `${roleLabel}に切り替え`, `Mudar para ${roleLabel}`, `Passer en mode ${roleLabel}`, `${roleLabel}(으)로 전환`)
+    : t('Unlock Owner', 'Desbloquear Dueño', 'オーナー解除', 'Desbloquear proprietário', 'Déverrouiller le mode propriétaire', '오너 잠금 해제');
+
+  document.getElementById('themeToggleBtn').setAttribute('aria-label', t('Toggle Day/Night Mode', 'Alternar modo Día/Noche', '昼／夜モードを切り替え', 'Alternar modo dia/noite', 'Basculer entre le mode jour et nuit', '낮/밤 모드 전환'));
+  document.getElementById('headerAlertsBtn').setAttribute('aria-label', t('Notifications', 'Notificaciones', '通知', 'Notificações', 'Notifications', '알림'));
+  document.getElementById('headerProfileBadge').setAttribute('aria-label', t('Profile & Space', 'Perfil y espacio', 'プロフィールとスペース', 'Perfil e espaço', 'Profil et espace', '프로필 및 공간'));
 
   renderPushNotificationSettings();
 
@@ -4340,9 +4367,9 @@ function renderAll() {
         </div>
       </div>
       <span class="font-bold text-sm ${item.amount >= 0 ? 'text-[#5EB589]' : 'themed-highlight-text'} shrink-0">
-        ${item.amount >= 0 ? '+' : ''}${item.amount} pts
+        ${item.amount >= 0 ? '+' : ''}${item.amount} ${t('pts', 'pts', 'ポイント', 'pts', 'pts', '포인트')}
       </span>
-    </div>`).join('') : `<div class="surface-card rounded-[24px] p-6 text-center text-sm opacity-70 md:col-span-2">${t('Your ledger is clean and ready for good deeds!', '¡Tu historial está limpio y listo para sumar puntos!')}</div>`;
+    </div>`).join('') : `<div class="surface-card rounded-[24px] p-6 text-center text-sm opacity-70 md:col-span-2">${t('Your ledger is clean and ready for good deeds!', '¡Tu historial está limpio y listo para sumar puntos!', '履歴はまだありません。ポイントを記録して実績を作りましょう！', 'Seu histórico está vazio. Registre pontos e comece a acumular conquistas!', 'Votre historique est vide. Enregistrez des points pour commencer à accomplir de belles choses !', '아직 내역이 없습니다. 포인트를 기록하고 좋은 일을 시작해 보세요!')}</div>`;
 
   const partnerNameEl = document.getElementById('partnerNameDisplay');
   const partnerBtnEl = document.getElementById('partnerCardActionBtn');
@@ -4361,7 +4388,15 @@ function renderAll() {
 
 function formatNow() {
   const now = new Date();
-  return now.toLocaleTimeString(currentLanguage === 'es' ? 'es-AR' : [], { hour: '2-digit', minute: '2-digit' });
+  const localeByLanguage = {
+    en: 'en-US',
+    es: 'es-AR',
+    pt: 'pt-BR',
+    fr: 'fr-FR',
+    ja: 'ja-JP',
+    ko: 'ko-KR'
+  };
+  return now.toLocaleTimeString(localeByLanguage[currentLanguage] || 'en-US', { hour: '2-digit', minute: '2-digit' });
 }
 
 function escapeHtml(str) {
