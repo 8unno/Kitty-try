@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+exec python3 .figma/make/serve.py "${PORT:-3000}"

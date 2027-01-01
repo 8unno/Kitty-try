@@ -194,11 +194,12 @@ const ANIMAL_THEMES = {
 };
 
 const ANIMAL_ORDER = ['bunny', 'puppy', 'fawn', 'cub', 'wolf', 'kitty', 'angel'];
+const PREMIUM_THEME_KEY = 'celestial-pearl';
 const BASE_PALETTES = ['blush', 'neutral', 'softboy'];
 const ANIMAL_SIGNATURE_PALETTES = Object.fromEntries(
   Object.values(ANIMAL_THEMES).map(a => [a.key, a.palette])
 );
-const ALL_PALETTES = [...BASE_PALETTES, ...Object.values(ANIMAL_SIGNATURE_PALETTES)];
+const ALL_PALETTES = [...BASE_PALETTES, ...Object.values(ANIMAL_SIGNATURE_PALETTES), PREMIUM_THEME_KEY];
 
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'bunnypoints-shared';
 let firebaseConfig = null;
@@ -219,6 +220,7 @@ const EXAMPLE_REWARDS = [
 ];
 
 const DEFAULT_ROOM_DATA = {
+  premiumThemeUnlocked: false,
   animalType: 'bunny',
   userName: 'BunBun',
   partnerName: 'Owner',
@@ -378,7 +380,9 @@ function getAnimalDefaultName(animalKey = currentAnimal) {
 }
 
 function getAllowedPalettesForAnimal(animalKey = currentAnimal) {
-  return [...BASE_PALETTES, ANIMAL_SIGNATURE_PALETTES[normalizeAnimalKey(animalKey)]];
+  const palettes = [...BASE_PALETTES, ANIMAL_SIGNATURE_PALETTES[normalizeAnimalKey(animalKey)]];
+  if (state.premiumThemeUnlocked === true) palettes.push(PREMIUM_THEME_KEY);
+  return palettes;
 }
 
 function isPaletteAllowedForAnimal(palette, animalKey = currentAnimal) {
@@ -2341,6 +2345,77 @@ function applyEffectiveTheme() {
   if (label) label.textContent = getPaletteLabel(currentPalette, isDark);
 }
 
+function renderPremiumThemeCard() {
+  const unlocked = state.premiumThemeUnlocked === true;
+  const status = document.getElementById('premiumThemeStatus');
+  const form = document.getElementById('premiumThemeRedeemForm');
+  const input = document.getElementById('premiumThemeCodeInput');
+  if (status) {
+    status.textContent = unlocked
+      ? tx('premiumThemeUnlocked')
+      : tx('premiumThemeDesc');
+  }
+  if (form) form.classList.toggle('hidden', unlocked);
+  if (input && unlocked) input.value = '';
+}
+
+async function redeemPremiumTheme(event) {
+  event?.preventDefault();
+  if (state.premiumThemeUnlocked === true) return;
+
+  const input = document.getElementById('premiumThemeCodeInput');
+  const button = document.getElementById('premiumThemeRedeemBtn');
+  if (button?.disabled) return;
+  const roomCode = activeRoomCode;
+  const code = String(input?.value || '').trim().toUpperCase().replace(/\s+/g, '');
+
+  if (code.length < 6) {
+    showToast(t('Enter a valid purchase code.', 'Ingresá un código de compra válido.'));
+    input?.focus();
+    return;
+  }
+  if (!isCloudReady || !currentUser || !activeRoomCode) {
+    showToast(t('Connect to the cloud to verify your code.', 'Conectate a la nube para verificar tu código.'));
+    return;
+  }
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = t('Verifying…', 'Verificando…');
+    button.classList.add('opacity-60');
+  }
+
+  try {
+    const result = await callPushWorker('/redeem-theme', {
+      roomCode,
+      appId,
+      code,
+      theme: PREMIUM_THEME_KEY
+    });
+    if (result.theme && result.theme !== PREMIUM_THEME_KEY) {
+      throw new Error('Unexpected theme entitlement.');
+    }
+    if (roomCode !== activeRoomCode) return;
+    state.premiumThemeUnlocked = true;
+    state.premiumThemeRedeemedAt = Date.now();
+    currentPalette = PREMIUM_THEME_KEY;
+    try { localStorage.setItem('bunnyPoints_palette', currentPalette); } catch (e) {}
+    await saveState();
+    applyEffectiveTheme();
+    renderPremiumThemeCard();
+    showToast(t('Celestial Pearl unlocked!', '¡Perla Celestial desbloqueado!'));
+  } catch (error) {
+    console.warn('Theme code verification failed:', error);
+    showToast(t('That code is invalid, expired, or already used.', 'Ese código no es válido, venció o ya fue usado.'));
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = tx('premiumThemeRedeemBtn');
+      button.classList.remove('opacity-60');
+    }
+  }
+}
+
 function toggleTheme() {
   manualThemeOverride = getEffectiveMode() === 'light' ? 'dark' : 'light';
   applyEffectiveTheme();
@@ -4117,6 +4192,7 @@ function renderTaskCard(task, compact = false) {
 }
 
 function renderAll() {
+  renderPremiumThemeCard();
   const cfg = getAnimalConfig(currentAnimal);
   const roleLabel = getAnimalRoleLabel(currentAnimal);
   const activeName = isOwnerMode ? getDisplayPartnerName() : getDisplayUserName();
@@ -4463,6 +4539,7 @@ Object.assign(window, {
   setLanguage,
   setFontSize,
   setThemePalette,
+  redeemPremiumTheme,
   toggleTheme,
   switchTab,
   copyRoomCode,
